@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="天天板">
 <meta name="theme-color" content="#0f1b2d">
-<meta name="tiantianban-build" content="2026-12-06-no-arc-final">
+<meta name="tiantianban-build" content="2026-12-06-star-before-name">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180-v2.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32-v2.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v2.png">
@@ -3681,22 +3681,34 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
       return (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0) || compare(a, b);
     };
   }
-  function actionColumn(pool) {
+  function favoriteColumn(pool) {
     return {
-      key: 'act', label: '操作', left: true, sortable: false,
+      key: 'favorite', label: '收藏', left: true, sortable: false,
       render: function (row) {
         var symbol = esc(row.symbol);
         return '<button type="button" class="research-star' + (row.favorite ? ' on' : '') +
           '" data-research-fav="' + esc(pool) + '" data-research-symbol="' + symbol +
           '" title="' + (row.favorite ? '取消收藏' : '收藏置顶') + '">' +
-          (row.favorite ? '★' : '☆') + '</button>' +
-          '<button type="button" class="research-del" data-research-del="' + esc(pool) +
+          (row.favorite ? '★' : '☆') + '</button>';
+      }
+    };
+  }
+  function deleteColumn(pool) {
+    return {
+      key: 'act', label: '操作', left: true, sortable: false,
+      render: function (row) {
+        var symbol = esc(row.symbol);
+        return '<button type="button" class="research-del" data-research-del="' + esc(pool) +
           '" data-research-symbol="' + symbol + '">删除</button>';
       }
     };
   }
   function tableResearch(rows, columns, opts) {
-    tableSafe('t_research_radar', rows, columns.concat([actionColumn(activePool)]), opts || {});
+    var ordered = columns.slice();
+    var nameIndex = ordered.findIndex(function (column) { return column.key === 'name'; });
+    ordered.splice(nameIndex >= 0 ? nameIndex : 0, 0, favoriteColumn(activePool));
+    ordered.push(deleteColumn(activePool));
+    tableSafe('t_research_radar', rows, ordered, opts || {});
   }
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) {
