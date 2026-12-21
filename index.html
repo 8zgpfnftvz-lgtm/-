@@ -2745,10 +2745,15 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
       for (var i = 0; i < n; i++) if (bars[i].date === info.date) { peak = i; break; }
       if (peak < 0) return;
       var cur = bars[n - 1].c;
+      var quote = snap && snap[s];
+      var dayPct = quote && isNum(quote.pct)
+        ? +quote.pct.toFixed(2)
+        : (bars[n - 2] && bars[n - 2].c
+          ? +((cur / bars[n - 2].c - 1) * 100).toFixed(2) : null);
       if (n - 1 - peak < 3) {
         pending.push({
           symbol: s, name: bars.name || info.name, max_lb: info.lbc, date: info.date,
-          close: +cur.toFixed(2), days_since: n - 1 - peak, bk: info.bk
+          close: +cur.toFixed(2), pct: dayPct, days_since: n - 1 - peak, bk: info.bk
         });
         return;
       }
@@ -2820,7 +2825,7 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
       out.push({
         symbol: s, name: bars.name || info.name, bk: info.bk,
         max_lb: info.lbc, peak_date: info.date, ref_high: +ref.toFixed(2),
-        hi_date: bars[hiRel].date, close: +cur.toFixed(2),
+        hi_date: bars[hiRel].date, close: +cur.toFixed(2), pct: dayPct,
         dd: +dd.toFixed(1), cur_dd: +curDd.toFixed(1), days_since_peak: n - 1 - hiRel,
         flat_days: flatDays, flat_amp: +flatAmp.toFixed(1), shrink: shrink,
         low: +loLow.toFixed(2), rise_from_low: +((cur / loLow - 1) * 100).toFixed(1),
@@ -9137,6 +9142,7 @@ const M2COLS = [
   { key: "symbol", label: "代码", left: true },
   { key: "name", label: "名称", left: true },
   { key: "close", label: "现价", num: true, sortable: true, render: r => num(r.close) },
+  { key: "pct", label: "当日涨幅", num: true, sortable: true, cls: r => cls(r.pct), render: r => pct(r.pct) },
   { key: "max_lb", label: "板数", num: true, sortable: true },
   { key: "bk", label: "板块 / 题材", left: true, render: sectorCell },
   { key: "hi_date", label: "见顶日", left: true },
@@ -9215,13 +9221,17 @@ function renderM2() {
   });
   if (pend.length) html += "<h3>仍在连板 / 刚断板（尚未回调，本模式暂不适用，共 " + pend.length + " 只）</h3><div class='panel'><table id='m2_pend'></table></div>";
   $("#m2body").innerHTML = html;
-  order.forEach((c, i) => { if (cats[c]) table("m2_" + i, cats[c], M2COLS, { filter: q }); });
+  order.forEach((c, i) => {
+    if (cats[c]) table("m2_" + i, cats[c], M2COLS, { filter: q, noAutoGain: true });
+  });
   if (pend.length) table("m2_pend", pend, [
     { key: "symbol", label: "代码", left: true }, { key: "name", label: "名称", left: true },
     { key: "max_lb", label: "板数", num: true }, { key: "date", label: "最高板日", left: true },
-    { key: "close", label: "现价", num: true }, { key: "days_since", label: "距顶天数", num: true },
+    { key: "close", label: "现价", num: true },
+    { key: "pct", label: "当日涨幅", num: true, sortable: true, cls: r => cls(r.pct), render: r => pct(r.pct) },
+    { key: "days_since", label: "距顶天数", num: true },
     { key: "bk", label: "板块 / 题材", left: true, render: sectorCell },
-  ], { filter: q, sort: (a, b) => b.max_lb - a.max_lb });
+  ], { filter: q, sort: (a, b) => b.max_lb - a.max_lb, noAutoGain: true });
   $("#q2info").textContent = "共 " + all.length + " 只（另有 " + pend.length + " 只仍在连板）";
 }
 
@@ -10089,7 +10099,7 @@ function drawStock() {
 
 const INLINE = !!window.__DATA__;      // 静态快照模式（直接双击 html 打开）
 const PHONE = !window.__LOCAL_SERVER__ && !!window.__PHONE_BUILD__; // 本地服务模式走 API；PWA 走手机直连
-const DATA_CACHE_VERSION = "2026-12-21-vol-rise-no-limit-1";
+const DATA_CACHE_VERSION = "2026-12-21-m2-pct-1";
 
 function showProg(text) {
   const box = $("#prog");
