@@ -421,6 +421,14 @@ tbody tr:hover td .lnk{text-decoration:underline}
 .nw-ladder-row:last-child{border-bottom:0}
 .nw-ladder-lb{font-size:12px;font-weight:750;color:var(--up);text-align:center;border-right:1px solid var(--border)}
 .nw-empty{padding:16px 10px;text-align:center;color:var(--muted);font-size:11px}
+.nw-note-wrap{margin-top:10px;padding-top:9px;border-top:1px solid var(--border)}
+.nw-note-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.nw-note-head b{font-size:11px}
+.nw-note-head span{font-size:9.5px;color:var(--muted)}
+.nw-note-editor{display:block;width:100%;min-height:88px;resize:vertical;border:1px solid var(--border);
+  border-radius:9px;padding:8px 9px;background:var(--soft);color:var(--fg);
+  font:12px/1.55 inherit;outline:none}
+.nw-note-editor:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(36,107,253,.12)}
 @media (max-width:1000px){.nw-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){
   .nw-head{align-items:flex-start;flex-direction:column;padding:11px 12px}
@@ -946,6 +954,31 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
 
 <section id="tab-op" hidden>
   <div class="review-shell">
+    <div class="review-section review-compact" id="limitLifecycleSection">
+      <div class="review-section-head">
+        <div>
+          <div class="review-kicker dark">LIMIT-UP LIFECYCLE</div>
+          <h2>连板统计</h2>
+        </div>
+        <span class="review-badge" id="limitLifecycleBadge"></span>
+      </div>
+      <div class="limit-board-dist" id="limitBoardDist"></div>
+      <div class="limit-chart-head">
+        <div class="limit-chart-legend">
+          <span><i style="background:var(--up)"></i>色块＝当日连板股</span>
+          <span><i style="background:var(--accent)"></i>箭头＝前日晋级</span>
+          <span>颜色区分个股，×＝断板</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="k" id="limitRangeLabel">最近15个交易日</span>
+          <button type="button" id="limitMore" style="padding:4px 9px;font-size:11px">← 更早</button>
+        </div>
+      </div>
+      <div class="limit-chart-shell">
+        <div class="limit-yaxis" id="limitYAxis"></div>
+        <div class="limit-chart-wrap"><svg id="limitChart" viewBox="0 0 720 210" role="img"></svg></div>
+      </div>
+    </div>
     <div class="review-section">
       <div class="review-section-head">
         <div>
@@ -7164,6 +7197,27 @@ function nwTag(tone, text) {
   return '<span class="tag ' + (tone || "") + '">' + esc(text) + "</span>";
 }
 
+const NW_NOTES_KEY = "nodeWorkbenchNotesV1";
+function nwNotesLoad() {
+  try {
+    const value = JSON.parse(localStorage.getItem(NW_NOTES_KEY) || "{}");
+    return value && typeof value === "object" ? value : {};
+  } catch (e) { return {}; }
+}
+function nwNoteValue(date, key) {
+  const all = nwNotesLoad();
+  const day = all[date || "unknown"] || {};
+  return typeof day[key] === "string" ? day[key] : "";
+}
+function nwNoteSave(date, key, value) {
+  const all = nwNotesLoad();
+  const dayKey = date || "unknown";
+  const day = all[dayKey] && typeof all[dayKey] === "object" ? all[dayKey] : {};
+  day[key] = String(value == null ? "" : value);
+  all[dayKey] = day;
+  try { localStorage.setItem(NW_NOTES_KEY, JSON.stringify(all)); } catch (e) { }
+}
+
 function renderNodeWorkbench() {
   const host = document.getElementById("nodeWorkbench");
   if (!host || !DATA) return;
@@ -7173,6 +7227,17 @@ function renderNodeWorkbench() {
       if (!card) return;
       NW_ACTIVE = card.getAttribute("data-nw") || "emotion";
       renderNodeWorkbench();
+    });
+    host.addEventListener("input", e => {
+      const note = e.target.closest("[data-nw-note]");
+      if (!note) return;
+      nwNoteSave(note.getAttribute("data-nw-date"), note.getAttribute("data-nw-note"), note.value);
+      const status = document.getElementById("nwNoteStatus");
+      if (status) {
+        status.textContent = "已保存 " + new Date().toLocaleTimeString("zh-CN", {
+          hour12: false, hour: "2-digit", minute: "2-digit"
+        });
+      }
     });
     host.dataset.bound = "1";
   }
@@ -7380,7 +7445,12 @@ function renderNodeWorkbench() {
     esc(c.note) + "</div></button>").join("") + "</div>";
   const detailHtml = '<div class="nw-detail"><div class="nw-detail-head"><b>' +
     esc(detail[0]) + "</b><span>" + esc(detail[1]) + "</span></div>" +
-    '<div class="nw-detail-body">' + detail[2] + "</div></div>";
+    '<div class="nw-detail-body">' + detail[2] +
+    (NW_ACTIVE === "nodes" ? '<div class="nw-note-wrap"><div class="nw-note-head"><b>节点记录（人工补充）</b>' +
+    '<span id="nwNoteStatus">按日期保存在本机</span></div>' +
+    '<textarea class="nw-note-editor" data-nw-note="' + esc(NW_ACTIVE) +
+    '" data-nw-date="' + esc(today || "unknown") + '" placeholder="记录破局、节点转移、锚定变化和人工修正说明…">' +
+    esc(nwNoteValue(today || "unknown", NW_ACTIVE)) + "</textarea></div>" : "") + "</div></div>";
   host.innerHTML = '<section class="node-workbench">' + head + cardsHtml + detailHtml + "</section>";
   const cached = (() => {
     try { return JSON.parse(localStorage.getItem(THS_TURNOVER_KEY) || "null"); } catch (e) { return null; }
@@ -9271,9 +9341,63 @@ function scrollLimitToLatest() {
   }, 80);
 }
 
+function poolHistoryLimitHistory() {
+  const ph = (DATA && DATA.pool_history) || window.__POOL_HISTORY__;
+  if (!ph || !Array.isArray(ph.dates) || !ph.rows || !ph.dates.length) return null;
+  const dates = ph.dates.slice();
+  const byStock = {};
+  dates.forEach((day, i) => {
+    (ph.rows[day] || []).forEach(x => {
+      if (!x || !x.symbol) return;
+      const st = byStock[x.symbol] || (byStock[x.symbol] = {
+        name: x.name || x.symbol, bk: x.bk || "", hits: []
+      });
+      st.hits.push({
+        i: i, lb: Number(x.lb || x.lbc || 1),
+        name: x.name || st.name, bk: x.bk || st.bk, theme: x.theme || x.bk || ""
+      });
+      st.name = x.name || st.name;
+      st.bk = x.bk || st.bk;
+    });
+  });
+  const runs = [];
+  Object.keys(byStock).forEach(symbol => {
+    const st = byStock[symbol];
+    const hits = st.hits.sort((a, b) => a.i - b.i);
+    let start = null, prev = null, members = [];
+    function flush() {
+      if (start === null || !members.length) return;
+      const maxLb = members.reduce((n, x) => Math.max(n, x.lb || 1), 0);
+      if (maxLb >= 3) {
+        const best = members.slice().sort((a, b) => (b.lb || 0) - (a.lb || 0))[0] || {};
+        runs.push([
+          symbol, best.name || st.name, best.bk || st.bk,
+          dates[start], dates[prev], maxLb, best.theme || best.bk || st.bk || "",
+          "", dates[prev], ""
+        ]);
+      }
+      start = null;
+      prev = null;
+      members = [];
+    }
+    hits.forEach(x => {
+      if (prev !== null && x.i !== prev + 1) flush();
+      if (start === null) start = x.i;
+      prev = x.i;
+      members.push(x);
+    });
+    flush();
+  });
+  runs.sort((a, b) => String(b[4]).localeCompare(String(a[4])) || (b[5] || 0) - (a[5] || 0));
+  return { date: dates[dates.length - 1], dates: dates, runs: runs };
+}
+
 function limitLifecycleView() {
-  const hist = DATA && DATA.limit_history;
+  let hist = DATA && DATA.limit_history;
   const live = (DATA && DATA.limit_lifecycle) || {};
+  if (!hist || !Array.isArray(hist.dates) || hist.date !== (DATA.meta && DATA.meta.date)) {
+    hist = poolHistoryLimitHistory() || hist;
+  }
   if (!hist || !Array.isArray(hist.dates) || !Array.isArray(hist.runs) ||
       hist.date !== (DATA.meta && DATA.meta.date)) {
     return live;
@@ -9305,9 +9429,23 @@ function limitLifecycleView() {
   });
   rows.sort((a, b) => (b.current ? 1 : 0) - (a.current ? 1 : 0) ||
     (b.max_lb || 0) - (a.max_lb || 0) || String(b.last_date).localeCompare(String(a.last_date)));
+  const zt = ((DATA.anchor && DATA.anchor.pool) || []).filter(x => x.group === "涨停");
+  const dist = live.dist && Object.keys(live.dist).length ? live.dist : { one: 0, two: 0, three: 0, four: 0, five: 0, six: 0 };
+  if (!live.dist || !Object.keys(live.dist).length) {
+    zt.forEach(x => {
+      const n = boardCountAt(x, DATA.meta && DATA.meta.date);
+      if (n <= 1) dist.one++;
+      else if (n === 2) dist.two++;
+      else if (n === 3) dist.three++;
+      else if (n === 4) dist.four++;
+      else if (n === 5) dist.five++;
+      else dist.six++;
+    });
+  }
   return {
     dates: dates, rows: rows, total_rows: rows.length,
-    dist: live.dist || {}, max_lb: live.max_lb || 0
+    dist: dist,
+    max_lb: live.max_lb || zt.reduce((n, x) => Math.max(n, boardCountAt(x, DATA.meta && DATA.meta.date)), 0)
   };
 }
 
@@ -9318,7 +9456,7 @@ function renderLimitLifecycle() {
   const rows = lc.rows || [];
   const dist = lc.dist || {};
   const colorSymbols = Array.from(new Set(
-    ((DATA.limit_history && DATA.limit_history.runs) || rows).map(r => r[0] || r.symbol).filter(Boolean)
+    (rows.length ? rows : ((DATA.limit_history && DATA.limit_history.runs) || [])).map(r => r.symbol || r[0]).filter(Boolean)
   )).sort();
   const colorIndex = {};
   colorSymbols.forEach((s, i) => { colorIndex[s] = i; });
@@ -10630,6 +10768,7 @@ function markPhone() {
 
 function renderOpTab() {
   renderReviewDashboard();
+  renderLimitLifecycle();
   annualCycleRender();
   $("#opinion").innerHTML = mdToHtml(DATA.opinion || "");
   sortableMdTables($("#opinion"));
@@ -11024,6 +11163,32 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", openResearchRadarFromHash, { once: true });
 } else {
   openResearchRadarFromHash();
+}
+
+if (document.getElementById("limitMore")) {
+  $("#limitMore").addEventListener("click", loadMoreLimitHistory);
+  $("#limitChart").addEventListener("click", e => {
+    const node = e.target.closest && e.target.closest("[data-symbol]");
+    if (!node) return;
+    const rects = Array.from($("#limitChart").querySelectorAll("rect[data-symbol]"));
+    const names = {}, syms = [];
+    rects.forEach(r => {
+      const sym = r.getAttribute("data-symbol");
+      if (!sym || syms.indexOf(sym) >= 0) return;
+      syms.push(sym);
+      names[sym] = r.getAttribute("data-name") || sym;
+    });
+    const sym = node.getAttribute("data-symbol");
+    NAV = { list: syms, idx: Math.max(0, syms.indexOf(sym)), names: names };
+    openStock(sym, true);
+  });
+  $("#limitChart").addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const node = e.target.closest && e.target.closest("[data-symbol]");
+    if (!node) return;
+    e.preventDefault();
+    node.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  });
 }
 
 document.querySelectorAll(".monF").forEach(b => b.addEventListener("click", () => {
@@ -11681,6 +11846,7 @@ window.addEventListener("resize", () => {
     const compact = window.innerWidth <= 640;
     if (compact !== _lastLimitCompact) {
       _lastLimitCompact = compact;
+      try { renderLimitLifecycle(); } catch (e) { }
     }
   }, 150);
 });
