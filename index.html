@@ -361,6 +361,75 @@ tbody tr:hover td .lnk{text-decoration:underline}
 .annual-cycle-foot{margin-top:7px;color:var(--muted);font-size:10.5px;line-height:1.5;
   display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .annual-cycle-empty{padding:22px;text-align:center;color:var(--muted)}
+.node-workbench{margin:0 0 18px;border:1px solid var(--border);border-radius:16px;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--card) 94%,var(--accent) 6%),var(--card));
+  box-shadow:var(--shadow);overflow:hidden}
+.nw-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding:14px 16px 11px;border-bottom:1px solid var(--border);
+  background:linear-gradient(110deg,rgba(36,107,253,.075),rgba(15,159,143,.04) 54%,transparent)}
+.nw-kicker{font-size:9.5px;letter-spacing:2px;color:var(--accent);font-weight:750}
+.nw-title{font-size:18px;font-weight:760;line-height:1.3;margin-top:1px}
+.nw-sub{font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.nw-date{flex:0 0 auto;text-align:right;color:var(--muted);font-size:10.5px;line-height:1.5}
+.nw-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:10px 12px 8px}
+.nw-card{position:relative;border:1px solid var(--border);border-radius:11px;padding:9px 10px;
+  background:var(--card);color:var(--fg);text-align:left;min-width:0;min-height:86px;cursor:pointer;
+  transition:border-color .15s,box-shadow .15s,transform .15s}
+.nw-card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:11px 0 0 11px;background:var(--muted)}
+.nw-card[data-nw="emotion"]::before{background:#246bfd}
+.nw-card[data-nw="nodes"]::before{background:#f59e0b}
+.nw-card[data-nw="themes"]::before{background:#0f9f8f}
+.nw-card[data-nw="firstyin"]::before{background:#e5484d}
+.nw-card[data-nw="mids"]::before{background:#8b5cf6}
+.nw-card[data-nw="ladder"]::before{background:#db2777}
+.nw-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.nw-card.on{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));
+  box-shadow:0 7px 18px rgba(36,107,253,.12);transform:translateY(-1px)}
+.nw-card-top{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+.nw-card-no{font-size:9px;color:var(--muted);font-weight:700}
+.nw-card-title{font-size:12.5px;font-weight:750;line-height:1.35}
+.nw-card-main{font-size:16px;font-weight:760;line-height:1.2;margin-top:5px;font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nw-card-main small{font-size:9px;color:var(--muted);font-weight:500;margin-left:2px}
+.nw-card-note{font-size:9.5px;color:var(--muted);line-height:1.35;margin-top:4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nw-detail{margin:0 12px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);
+  overflow:hidden}
+.nw-detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;
+  border-bottom:1px solid var(--border);background:var(--soft)}
+.nw-detail-head b{font-size:13px}
+.nw-detail-head span{font-size:10px;color:var(--muted)}
+.nw-detail-body{padding:10px 12px;font-size:11.5px;line-height:1.55}
+.nw-mini-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.nw-mini-table th,.nw-mini-table td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:right;font-size:11px}
+.nw-mini-table th:first-child,.nw-mini-table td:first-child{text-align:left;color:var(--muted)}
+.nw-mini-table tr:last-child td{border-bottom:0}
+.nw-kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--border)}
+.nw-kv:last-child{border-bottom:0}
+.nw-kv span{color:var(--muted);flex:0 0 auto}
+.nw-kv b{text-align:right;font-weight:650}
+.nw-tags{display:flex;flex-wrap:wrap;gap:4px}
+.nw-batch{border:1px solid var(--border);border-radius:9px;padding:7px 8px;background:var(--soft);margin-bottom:6px}
+.nw-batch:last-child{margin-bottom:0}
+.nw-batch-head{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.nw-theme-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border)}
+.nw-theme-row:last-child{border-bottom:0}
+.nw-theme-row b{font-size:11.5px}
+.nw-theme-row small{display:block;color:var(--muted);font-size:9.5px;margin-top:2px;line-height:1.4}
+.nw-theme-count{font-size:12px;font-weight:750;color:var(--accent);white-space:nowrap}
+.nw-ladder-row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px;padding:7px 0;border-bottom:1px dashed var(--border)}
+.nw-ladder-row:last-child{border-bottom:0}
+.nw-ladder-lb{font-size:12px;font-weight:750;color:var(--up);text-align:center;border-right:1px solid var(--border)}
+.nw-empty{padding:16px 10px;text-align:center;color:var(--muted);font-size:11px}
+@media (max-width:1000px){.nw-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .nw-head{align-items:flex-start;flex-direction:column;padding:11px 12px}
+  .nw-date{text-align:left}
+  .nw-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px 9px 7px}
+  .nw-card{min-height:88px;padding:8px 9px}
+  .nw-detail{margin:0 9px 9px}
+  .nw-detail-body{padding:9px}
+}
 .research-radar{margin-top:20px;border:1px solid var(--border);border-radius:16px;
   background:linear-gradient(155deg,color-mix(in srgb,var(--card) 94%,var(--accent) 6%),var(--card));
   box-shadow:var(--shadow);overflow:hidden}
@@ -753,7 +822,6 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
 
 <div class="tabs" id="tabs">
   <button type="button" data-tab="auction">竞价</button>
-  <button type="button" data-tab="trade">交易</button>
   <button type="button" class="on" data-tab="overview">总览</button>
   <button type="button" data-tab="m1">模式一 · 打板</button>
   <button type="button" data-tab="m2">模式二 · 连板回调</button>
@@ -779,8 +847,7 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
 </section>
 
 <section id="tab-overview">
-  <div class="grid" id="stats"></div>
-  <div id="dbEcoPanel"></div>
+  <div id="nodeWorkbench"></div>
 
   <h2>情绪周期（近30个交易日）</h2>
   <div class="legend" id="legend"></div>
@@ -789,12 +856,6 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
 
   <h2>近 5 年实测（各模式胜率对照，2021-10 ~ 2026-09）</h2>
   <div class="grid" id="btStats"></div>
-
-  <h2>分类涨停梯队（题材整体成梯队）</h2>
-  <div class="panel"><table id="ov_ladder"></table></div>
-  <div class="k" id="ovLadderNote" style="margin:-4px 0 14px"></div>
-
-  <div id="firstBox"></div>
 </section>
 
 <section id="tab-m1" hidden>
@@ -802,6 +863,7 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
   <div class="k" style="margin:-4px 0 10px">本页使用最近一次完整更新；次日9:25竞价强弱和最终首选请在「竞价」页确认。</div>
   <div class="grid" id="m1stats"></div>
   <div id="m1body"></div>
+  <div id="firstBox"></div>
 </section>
 
 <section id="tab-m2" hidden>
@@ -882,131 +944,8 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
   </div>
 </section>
 
-<section id="tab-trade" hidden>
-  <h2>交易 · 执行与记录</h2>
-  <div class="grid" id="trCards"></div>
-
-  <h3>① 今日打板执行清单</h3>
-  <div id="execGateHint" class="note" style="margin:0 0 10px">
-    评分第一名只代表候选排序，不等于一定可以买；还要同时满足市场闸门和9:25竞价确认。
-  </div>
-  <div class="bar">
-    <div><div class="k">清单来自竞价推荐，也可以手动加入</div></div>
-    <input type="search" id="exAddInput" placeholder="6位代码，如 600519">
-    <button type="button" id="exAddBtn">加入清单</button>
-    <span class="k" id="execInfo"></span>
-    <button type="button" id="execRefresh">重新取清单</button>
-  </div>
-  <div class="panel"><table id="t_exec"></table></div>
-  <div class="k" style="margin:-4px 0 12px">
-    手动加入的票按「昨收×1.1」自动给出触发价；点「已买入」按触发价记一笔（可改价），点「放弃」只留痕，点「删」从清单移除。清单每天一份。
-  </div>
-
-  <h3>② 交易记录</h3>
-  <div class="bar">
-    <div><div class="k">卖出价填进去就自动算收益</div></div>
-    <button type="button" id="trAdd">手动加一笔</button>
-    <button type="button" id="trExport">导出</button>
-    <button type="button" id="trImport">导入</button>
-    <input type="file" id="trFile" accept="application/json" hidden>
-    <span class="k" id="trInfo"></span>
-  </div>
-  <div class="panel"><table id="t_trades"></table></div>
-
-  <h3>③ 实盘统计</h3>
-  <div class="grid" id="trStats"></div>
-  <div class="panel"><table id="t_stat"></table></div>
-  <div class="k" style="margin:-4px 0 12px">
-    统计口径：只算已填卖出价的交易；胜率=收益&gt;0的笔数/总笔数；盈亏比=平均盈利÷|平均亏损|；
-    期望=平均收益。右上角卡片会同时给出你的实盘数据和回测基线（7分门槛只打首选 57.3%／+0.60%）。
-  </div>
-
-  <h3>④ 历史清单回验</h3>
-  <div class="bar">
-    <div><div class="k">选择历史清单，按下一交易日行情回验</div></div>
-    <select id="revDay" aria-label="选择回验清单日期"></select>
-    <span class="k" id="revInfo"></span>
-    <button type="button" id="revRefresh">重新回验</button>
-  </div>
-  <div class="panel"><table id="t_review"></table></div>
-  <div class="k" style="margin:-4px 0 12px">
-    默认保留最近 <b>20 份</b>执行清单及回验结果，页面可查看最近 <b>10 份</b>。历史清单用对应下一交易日的日K回验并保存在本机；
-    <b>摸板</b>＝验证日最高价达到触发价，<b>收盘收益</b>＝触发价买入并按验证日收盘卖出，
-    <b>最大收益</b>＝按验证日最高价计算。没摸板不算成交。历史日期缺少当日板块池时，不伪造“方向命中”。
-  </div>
-</section>
-
 <section id="tab-op" hidden>
   <div class="review-shell">
-    <div class="review-section review-compact">
-      <div class="review-section-head">
-        <div>
-          <div class="review-kicker dark">DAILY METRICS</div>
-          <h2 style="margin:0">关键指标</h2>
-        </div>
-        <span class="review-date" id="reviewDate"></span>
-      </div>
-      <div class="review-metrics" id="reviewMetrics"></div>
-    </div>
-    <div class="review-section review-compact" id="limitLifecycleSection">
-      <div class="review-section-head">
-        <div>
-          <div class="review-kicker dark">LIMIT-UP LIFECYCLE</div>
-          <h2>连板统计</h2>
-        </div>
-        <span class="review-badge" id="limitLifecycleBadge"></span>
-      </div>
-      <div class="limit-board-dist" id="limitBoardDist"></div>
-      <div class="limit-chart-head">
-        <div class="limit-chart-legend">
-          <span><i style="background:var(--up)"></i>色块＝当日连板股</span>
-          <span><i style="background:var(--accent)"></i>箭头＝前日晋级</span>
-          <span>颜色区分个股，×＝断板</span>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center">
-          <span class="k" id="limitRangeLabel">最近15个交易日</span>
-          <button type="button" id="limitMore" style="padding:4px 9px;font-size:11px">← 更早</button>
-        </div>
-      </div>
-      <div class="limit-chart-shell">
-        <div class="limit-yaxis" id="limitYAxis"></div>
-        <div class="limit-chart-wrap"><svg id="limitChart" viewBox="0 0 720 210" role="img"></svg></div>
-      </div>
-    </div>
-    <div class="review-section">
-      <div class="review-section-head">
-        <div>
-          <div class="review-kicker dark">SENTIMENT &amp; CYCLE</div>
-          <h2>情绪五维与周期节点</h2>
-        </div>
-        <span class="review-badge" id="reviewPhaseBadge"></span>
-      </div>
-      <div class="review-split">
-        <div class="review-dims" id="reviewDims"></div>
-        <div class="review-cycle" id="reviewCycle"></div>
-      </div>
-    </div>
-    <details class="review-section relay-panel" id="leaderRelayPanel" open>
-      <summary class="relay-summary">
-        <div>
-          <div class="review-kicker">LIMIT-UP RELAY CHAIN</div>
-          <h2>龙头接力链</h2>
-          <div class="relay-sub">旧龙头反馈 → 卡位/二波 → 题材扩散 → 新空间龙确认</div>
-        </div>
-        <div class="relay-summary-right">
-          <span class="review-badge" id="relayNodeBadge">计算中</span>
-          <span class="relay-fold-hint"></span>
-        </div>
-      </summary>
-      <div class="relay-body">
-        <div class="relay-chain" id="relayChain"></div>
-        <div class="relay-conclusion" id="relayConclusion"></div>
-        <div class="panel"><table id="t_relay_candidates"></table></div>
-        <div class="relay-note">
-          5年回测：卡位龙略优于普通2-4板，但分年不够稳定；二波和换龙波动更大。这里只做接力标签，不自动升级为主买点，次日仍需9:25和封板质量确认。
-        </div>
-      </div>
-    </details>
     <div class="review-section">
       <div class="review-section-head">
         <div>
@@ -6695,8 +6634,16 @@ function turnoverText(v) {
 }
 
 function renderMarketTurnover(data) {
-  const box = document.getElementById("mktTurnCard");
+  const box = document.getElementById("mktTurnCard") || document.getElementById("nwTurnAmount");
   if (!box || !data || !data.amount) return;
+  if (box.id === "nwTurnAmount") {
+    box.textContent = turnoverText(data.amount);
+    const diff = Number(data.amount) - Number(data.prevAmount || 0);
+    box.title = (diff > 0 ? "较昨日放量 " + turnoverText(diff) :
+      (diff < 0 ? "较昨日缩量 " + turnoverText(Math.abs(diff)) : "较昨日基本持平")) +
+      " · " + (data.source || "同花顺实时") + " · " + (data.day || "");
+    return;
+  }
   const diff = Number(data.amount) - Number(data.prevAmount || 0);
   let sub = "较昨日基本持平", tone = "";
   if (diff > 0) { sub = "较昨日放量 " + turnoverText(diff); tone = "up"; }
@@ -6757,7 +6704,7 @@ async function thsRealHeadAmount(code) {
 }
 
 async function loadMarketTurnover() {
-  const box = document.getElementById("mktTurnCard");
+  const box = document.getElementById("mktTurnCard") || document.getElementById("nwTurnAmount");
   if (!box || _thsTurnoverBusy) return;
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(THS_TURNOVER_KEY) || "null"); } catch (e) { }
@@ -6800,10 +6747,19 @@ async function loadMarketTurnover() {
     renderMarketTurnover(data);
   } catch (e) {
     if (box && cached && cached.amount) {
-      box.innerHTML += '<div class="k down">刷新失败 · 当前为本地缓存</div>';
+      if (box.id === "nwTurnAmount") {
+        box.textContent = turnoverText(cached.amount);
+        box.title = "刷新失败，显示本机缓存";
+      } else {
+        box.innerHTML += '<div class="k down">刷新失败 · 当前为本地缓存</div>';
+      }
     } else if (box && !cached) {
-      box.innerHTML = '<div class="k">大盘成交额</div><div class="v">—</div>' +
-        '<div class="k">同花顺数据暂时读取失败</div>';
+      if (box.id === "nwTurnAmount") {
+        box.textContent = "—";
+      } else {
+        box.innerHTML = '<div class="k">大盘成交额</div><div class="v">—</div>' +
+          '<div class="k">同花顺数据暂时读取失败</div>';
+      }
     }
   } finally {
     _thsTurnoverBusy = false;
@@ -6941,78 +6897,508 @@ function nextLadderPriorityView() {
   };
 }
 
-function renderOverview() {
-  renderDabankeEcoPanel();
-  const m = DATA.meta, em = DATA.emotion, last = em[em.length - 1] || {};
-  const ladders = sectorLadders((DATA.anchor && DATA.anchor.pool) || []);
-  const full = ladders.filter(r => r.complete);
-  const heightCeiling = recentHeightCeilingView();
-  const ladderPriority = nextLadderPriorityView();
-  $("#stats").innerHTML =
-    '<div class="card" id="mktTurnCard">' +
-      '<div class="k">大盘成交额</div><div class="v">读取中…</div>' +
-      '<div class="k">同花顺 · 沪深两市合计</div></div>' +
-    card("情绪阶段", esc(m.phase), "基准日 " + esc(m.date)) +
-    card("涨停 / 跌停", int(last.zt) + " <span class='k'>/ " + int(last.dt) + "</span>",
-      "炸板 " + int(last.zb) + " 家 · 炸板率 " + num(last.zb_rate, 1) + "%") +
-    card("最高连板", int(last.max_lb) + " 板", "连板家数 " + int(last.lianban)) +
-    (heightCeiling.active
-      ? card("高度天花板", heightCeiling.level + "板压制", heightCeiling.text, "down")
-      : card("高度天花板", "未触发", heightCeiling.text)) +
-    (ladderPriority && ladderPriority.best
-      ? card("次日优先晋级",
-          cn(ladderPriority.best.from) + "进" + cn(ladderPriority.best.to),
-          "当前" + ladderPriority.best.count + "只" +
-          (ladderPriority.best.unique ? "·唯一" : "") +
-          " · 9:35前封" + ladderPriority.best.early + "/" + ladderPriority.best.count +
-          " · 未炸" + ladderPriority.best.unbroken + "/" + ladderPriority.best.count +
-          " · " + ladderPriority.action,
-          ladderPriority.blocked ? "down" : "up")
-      : card("次日优先晋级", "等待数据", "当前层级不足")) +
-    card("昨日涨停今日", pct(last.prev_zt_avg, 2), "晋级率 " + num(last.promote_rate, 1) + "%",
-      cls(last.prev_zt_avg)) +
-    card("完整梯队题材", full.length + " 个",
-      full.length ? full.map(r => r.bk).join("、") : "今天没有完整梯队", full.length ? "up" : "");
-  try {
-    const cachedTurnover = JSON.parse(localStorage.getItem(THS_TURNOVER_KEY) || "null");
-    if (cachedTurnover && cachedTurnover.amount) renderMarketTurnover(cachedTurnover);
-  } catch (e) { }
-  setTimeout(loadMarketTurnover, 1200);
+let NW_ACTIVE = "emotion";
 
-  /* 近 5 年实测结论（2021-10 ~ 2026-09，主板；不涉及 MACD/金叉） */
+function nwUniqueRows(rows) {
+  const out = [], seen = {};
+  (rows || []).forEach(row => {
+    if (!row) return;
+    const key = String(row.symbol || row.code || row.name || "");
+    if (!key) return;
+    const prev = seen[key];
+    if (!prev) {
+      seen[key] = row;
+      out.push(row);
+    } else if (Number(row.lb || row.lbc || 1) > Number(prev.lb || prev.lbc || 1)) {
+      seen[key] = row;
+      out[out.indexOf(prev)] = row;
+    }
+  });
+  return out;
+}
+
+function nwDates() {
+  const set = {};
+  const hist = DATA && DATA.limit_history;
+  const ph = DATA && (DATA.pool_history || window.__POOL_HISTORY__);
+  ((hist && hist.dates) || []).forEach(d => { if (d) set[d] = 1; });
+  ((ph && ph.dates) || []).forEach(d => { if (d) set[d] = 1; });
+  ((DATA && DATA.emotion) || []).forEach(r => { if (r && r.date) set[r.date] = 1; });
+  if (DATA && DATA.meta && DATA.meta.date) set[DATA.meta.date] = 1;
+  return Object.keys(set).sort();
+}
+
+function nwRowsForDay(day) {
+  if (!day || !DATA) return [];
+  const today = DATA.meta && DATA.meta.date;
+  if (day === today) {
+    const zt = ((DATA.anchor && DATA.anchor.pool) || []).filter(x => x.group === "涨停");
+    if (zt.length) {
+      return nwUniqueRows(zt.map(x => Object.assign({}, x, {
+        lb: boardCountAt(x, day),
+        lbc: boardCountAt(x, day)
+      })));
+    }
+  }
+  const ph = DATA.pool_history || window.__POOL_HISTORY__;
+  if (ph && ph.rows && Array.isArray(ph.rows[day]) && ph.rows[day].length) {
+    return nwUniqueRows(ph.rows[day].map(x => Object.assign({}, x, {
+      lb: Number(x.lb || x.lbc || 1),
+      lbc: Number(x.lb || x.lbc || 1)
+    })));
+  }
+  const hist = DATA.limit_history;
+  if (!hist || !Array.isArray(hist.dates) || !Array.isArray(hist.runs)) return [];
+  const p = hist.dates.indexOf(day);
+  if (p < 0) return [];
+  const out = [];
+  hist.runs.forEach(run => {
+    const a = hist.dates.indexOf(run[3]);
+    const b = hist.dates.indexOf(run[4]);
+    if (a < 0 || b < 0 || p < a || p > b) return;
+    const lb = Math.min(Number(run[5]) || 1, p - a + 1);
+    out.push({
+      symbol: run[0], name: run[1], bk: run[2],
+      theme: run[6] || run[2] || "其他", lb: lb, lbc: lb
+    });
+  });
+  return nwUniqueRows(out);
+}
+
+function nwCurrentZt() {
+  const today = DATA && DATA.meta && DATA.meta.date;
+  const rows = ((DATA && DATA.anchor && DATA.anchor.pool) || [])
+    .filter(x => x && x.group === "涨停")
+    .map(x => Object.assign({}, x, {
+      lb: boardCountAt(x, today),
+      lbc: boardCountAt(x, today)
+    }));
+  return nwUniqueRows(rows);
+}
+
+function nwThemeOf(row) {
+  return String(marketThemeOf(row) || row.bk || row.hybk || row.theme || "其他").trim() || "其他";
+}
+
+function nwPhaseOf(rows) {
+  if (!rows || !rows.length) return "冰点";
+  const last = rows[rows.length - 1];
+  const prev = rows.length > 1 ? rows[rows.length - 2] : null;
+  const n = v => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 0;
+  const zt = n(last.zt), dt = n(last.dt), lb = n(last.max_lb), avg = n(last.prev_zt_avg);
+  const collapsed = prev && n(prev.zt) >= 45 && zt <= n(prev.zt) * 0.6;
+  const leaderBroke = prev && n(prev.max_lb) >= 4 && lb < n(prev.max_lb) && avg < 0;
+  if ((dt >= 15 && ((prev && n(prev.zt) >= 45) || lb >= 4)) ||
+      (avg <= -1 && prev && n(prev.zt) >= 45) || collapsed || leaderBroke) return "退潮";
+  if (zt < 25 || (zt < 30 && lb <= 3)) return "冰点";
+  if (zt >= 60 && lb >= 4 && avg >= 0) return "主升";
+  return "混沌";
+}
+
+function nwEmotionData() {
+  const dates = nwDates().slice(-3);
+  const em = (DATA && DATA.emotion) || [];
+  const emIndex = {};
+  em.forEach((row, i) => {
+    if (row && row.date) emIndex[row.date] = { row: row, phase: nwPhaseOf(em.slice(0, i + 1)) };
+  });
+  const m = (DATA && DATA.market) || {};
+  let turn = null;
+  try { turn = JSON.parse(localStorage.getItem(THS_TURNOVER_KEY) || "null"); } catch (e) { }
+  return dates.map(date => {
+    const hit = emIndex[date] || {};
+    const r = hit.row || {};
+    const rows = nwRowsForDay(date);
+    const zt = r.zt !== undefined && r.zt !== null ? Number(r.zt) : (rows.length || null);
+    const maxLb = r.max_lb !== undefined && r.max_lb !== null
+      ? Number(r.max_lb)
+      : (rows.length ? rows.reduce((n, x) => Math.max(n, Number(x.lb || 1)), 0) : null);
+    const lianban = r.lianban !== undefined && r.lianban !== null
+      ? Number(r.lianban)
+      : (rows.length ? rows.filter(x => Number(x.lb || 1) >= 2).length : null);
+    const up = m.date === date && m.up !== undefined ? Number(m.up) : null;
+    const down = m.date === date && m.down !== undefined ? Number(m.down) : null;
+    const amount = turn && turn.day === date ? Number(turn.amount)
+      : (turn && turn.prevDay === date ? Number(turn.prevAmount) : null);
+    let phase = hit.phase || null;
+    if (!phase && date === DATA.meta.date) {
+      phase = (DATA.cycle && DATA.cycle.state) || DATA.meta.phase || null;
+    }
+    return {
+      date: date,
+      zt: zt,
+      dt: r.dt !== undefined && r.dt !== null ? Number(r.dt) : null,
+      zb: r.zb !== undefined && r.zb !== null ? Number(r.zb) : null,
+      zb_rate: r.zb_rate !== undefined && r.zb_rate !== null ? Number(r.zb_rate) : null,
+      max_lb: maxLb,
+      lianban: lianban,
+      prev_zt_avg: r.prev_zt_avg !== undefined && r.prev_zt_avg !== null ? Number(r.prev_zt_avg) : null,
+      promote_rate: r.promote_rate !== undefined && r.promote_rate !== null ? Number(r.promote_rate) : null,
+      up: up,
+      down: down,
+      amount: amount,
+      phase: phase
+    };
+  });
+}
+
+function nwNodeBatches(nodeView) {
+  if (!nodeView || !nodeView.breakDate) return [];
+  const dates = nwDates();
+  const bi = dates.indexOf(nodeView.breakDate);
+  if (bi < 0) return [];
+  const todayMap = {};
+  nwCurrentZt().forEach(x => { todayMap[x.symbol] = x; });
+  const cache = {};
+  const rowsAt = i => {
+    if (!cache[i]) cache[i] = nwRowsForDay(dates[i]);
+    return cache[i];
+  };
+  const groups = [];
+  for (let i = bi; i < dates.length; i++) {
+    const two = rowsAt(i).filter(x => Number(x.lb || 1) === 2 &&
+      (!nodeView.leader || x.symbol !== nodeView.leader.symbol));
+    if (!two.length) continue;
+    const offset = i - bi;
+    const items = two.map(x => {
+      let maxLb = 2, lastDay = dates[i];
+      for (let j = i; j < dates.length; j++) {
+        const hit = rowsAt(j).find(y => y.symbol === x.symbol);
+        if (!hit) continue;
+        maxLb = Math.max(maxLb, Number(hit.lb || 1));
+        lastDay = dates[j];
+      }
+      const alive = !!todayMap[x.symbol];
+      const li = dates.indexOf(lastDay);
+      return {
+        symbol: x.symbol,
+        name: x.name || x.symbol,
+        lb: 2,
+        maxLb: maxLb,
+        alive: alive,
+        breakDate: alive ? "" : (li >= 0 && dates[li + 1] ? dates[li + 1] : "")
+      };
+    });
+    groups.push({
+      date: dates[i],
+      offset: offset,
+      cohort: offset <= 2 ? "补涨节点" : "新周期节点",
+      label: offset === 0 ? "断板当天" : (offset <= 2 ? "断板第" + (offset + 1) + "天" : "断板第" + (offset + 1) + "天"),
+      items: items
+    });
+  }
+  return groups;
+}
+
+function nwThemeGroups() {
+  const groups = {};
+  nwCurrentZt().forEach(x => {
+    const theme = nwThemeOf(x);
+    (groups[theme] = groups[theme] || []).push(x);
+  });
+  return Object.keys(groups).map(theme => {
+    const members = groups[theme].slice().sort((a, b) =>
+      Number(b.lb || 1) - Number(a.lb || 1) || (a.fbt || 999999) - (b.fbt || 999999));
+    return {
+      theme: theme,
+      count: members.length,
+      maxLb: members.reduce((n, x) => Math.max(n, Number(x.lb || 1)), 0),
+      names: members.map(x => (x.name || x.symbol) + "(" + Number(x.lb || 1) + "板)")
+    };
+  }).sort((a, b) => b.count - a.count || b.maxLb - a.maxLb || a.theme.localeCompare(b.theme, "zh"));
+}
+
+function nwLadderGroups() {
+  const groups = {};
+  nwCurrentZt().forEach(x => {
+    const lb = Number(x.lb || 1);
+    (groups[lb] = groups[lb] || []).push(x);
+  });
+  return Object.keys(groups).map(Number).filter(lb => lb >= 2)
+    .sort((a, b) => b - a)
+    .map(lb => ({
+      lb: lb,
+      rows: groups[lb].slice().sort((a, b) =>
+        (a.fbt || 999999) - (b.fbt || 999999) ||
+        String(a.name || "").localeCompare(String(b.name || ""), "zh"))
+    }));
+}
+
+function nwMidRows(nodeView) {
+  if (!nodeView) return [];
+  const dates = nwDates();
+  const todayMap = {};
+  nwCurrentZt().forEach(x => { todayMap[x.symbol] = x; });
+  const rows = [];
+  const leader = nodeView.leader;
+  if (leader) {
+    rows.push({
+      symbol: leader.symbol, name: leader.name, lb: Number(leader.lb || 0),
+      last: nodeView.leaderEnd || leader.date || "",
+      breakDate: nodeView.breakDate || "",
+      alive: false,
+      leader: true
+    });
+  }
+  (nodeView.mids || []).forEach(m => {
+    const last = m.last_limit_date || "";
+    let br = m.break_date || "";
+    if (!br && last) {
+      const i = dates.indexOf(last);
+      br = i >= 0 && dates[i + 1] ? dates[i + 1] : "";
+    }
+    rows.push({
+      symbol: m.symbol, name: m.name, lb: Number(m.lb || 0),
+      last: last, breakDate: br,
+      alive: m.active !== undefined ? !!m.active : !!todayMap[m.symbol],
+      leader: false
+    });
+  });
+  return rows.sort((a, b) => {
+    if (a.leader !== b.leader) return a.leader ? -1 : 1;
+    return b.lb - a.lb || String(a.name).localeCompare(String(b.name), "zh");
+  });
+}
+
+function nwTag(tone, text) {
+  return '<span class="tag ' + (tone || "") + '">' + esc(text) + "</span>";
+}
+
+function renderNodeWorkbench() {
+  const host = document.getElementById("nodeWorkbench");
+  if (!host || !DATA) return;
+  if (!host.dataset.bound) {
+    host.addEventListener("click", e => {
+      const card = e.target.closest("[data-nw]");
+      if (!card) return;
+      NW_ACTIVE = card.getAttribute("data-nw") || "emotion";
+      renderNodeWorkbench();
+    });
+    host.dataset.bound = "1";
+  }
+  const nodeView = currentBreakNodeView();
+  const emotion = nwEmotionData();
+  const batches = nwNodeBatches(nodeView);
+  const themes = nwThemeGroups();
+  const ladder = nwLadderGroups();
+  const mids = nwMidRows(nodeView);
+  const latest = emotion[emotion.length - 1] || {};
+  const today = (DATA.meta && DATA.meta.date) || "";
+  const leader = nodeView && nodeView.leader ? nodeView.leader : null;
+  const transfer = nodeView && nodeView.transfer ? nodeView.transfer : null;
+  const midsAlive = nodeView ? (nodeView.midAlive || []).length : 0;
+  const topTheme = themes[0] || null;
+  const currentZt = nwCurrentZt();
+  const currentMax = currentZt.reduce((n, x) => Math.max(n, Number(x.lb || 1)), 0);
+  const cards = [
+    {
+      id: "emotion", no: "01", title: "情绪周期表",
+      main: latest.phase || "—",
+      note: "涨停 " + (latest.zt == null ? "—" : latest.zt) +
+        " / 跌停 " + (latest.dt == null ? "—" : latest.dt) +
+        " · 封板率 " + (latest.zb_rate == null ? "—" : num(latest.zb_rate, 1) + "%")
+    },
+    {
+      id: "nodes", no: "02", title: "节点",
+      main: nodeView && nodeView.stage ? nodeView.stage : "待观察",
+      note: leader ? ("锚定 " + leader.name + " " + leader.lb + "板 · 2板批次 " + batches.length + "组") : "当前没有5板以上锚定龙头"
+    },
+    {
+      id: "themes", no: "03", title: "板块",
+      main: topTheme ? topTheme.theme : "—",
+      note: topTheme ? ("涨停 " + topTheme.count + "家 · 最高 " + topTheme.maxLb + "板") : "当日无涨停题材"
+    },
+    {
+      id: "firstyin", no: "04", title: "首阴断板节点",
+      main: leader ? leader.name + " · " + leader.lb + "板" : "—",
+      note: nodeView && nodeView.breakDate
+        ? (nodeView.breakDate + "断板 · " + (transfer ? "节点已转移" : "节点未转移"))
+        : "暂无有效首阴节点"
+    },
+    {
+      id: "mids", no: "05", title: "中位出清",
+      main: !nodeView ? "—" : (midsAlive ? "未出清" : "已出清"),
+      note: nodeView
+        ? ("中位样本 " + (nodeView.mids || []).length + "只 · " +
+          (nodeView.reversal ? "次日已反包" : "次日未反包"))
+        : "暂无中位样本"
+    },
+    {
+      id: "ladder", no: "06", title: "市场涨停梯队",
+      main: "最高 " + currentMax + "板",
+      note: ladder.length
+        ? ladder.map(x => x.lb + "板" + x.rows.length + "只").join(" · ")
+        : "当前没有2板以上连板"
+    }
+  ];
+  if (!cards.some(x => x.id === NW_ACTIVE)) NW_ACTIVE = "emotion";
+
+  function emotionHtml() {
+    if (!emotion.length) return '<div class="nw-empty">暂无情绪周期数据</div>';
+    const cell = (v, fmt) => v === null || v === undefined || v === "" ? "—" : fmt(v);
+    let rows = "";
+    rows += '<tr><td>涨停 / 跌停</td>' + emotion.map(x =>
+      "<td>" + cell(x.zt, v => v) + " / " + cell(x.dt, v => v) + "</td>").join("") + "</tr>";
+    rows += '<tr><td>炸板率</td>' + emotion.map(x =>
+      "<td>" + cell(x.zb_rate, v => num(v, 1) + "%") + "</td>").join("") + "</tr>";
+    rows += '<tr><td>最高板</td>' + emotion.map(x =>
+      "<td>" + cell(x.max_lb, v => v + "板") + "</td>").join("") + "</tr>";
+    rows += '<tr><td>连板家数</td>' + emotion.map(x =>
+      "<td>" + cell(x.lianban, v => v) + "</td>").join("") + "</tr>";
+    rows += '<tr><td>昨涨停今均涨</td>' + emotion.map(x =>
+      "<td>" + cell(x.prev_zt_avg, v => pct(v, 2)) + "</td>").join("") + "</tr>";
+    rows += '<tr><td>晋级率</td>' + emotion.map(x =>
+      "<td>" + cell(x.promote_rate, v => num(v, 1) + "%") + "</td>").join("") + "</tr>";
+    rows += '<tr><td>上涨 / 下跌</td>' + emotion.map(x =>
+      "<td>" + cell(x.up, v => v) + " / " + cell(x.down, v => v) + "</td>").join("") + "</tr>";
+    rows += '<tr><td>成交额</td>' + emotion.map(x => {
+      const val = cell(x.amount, turnoverText);
+      return x.date === today
+        ? '<td><span id="nwTurnAmount" data-date="' + esc(x.date) + '">' + esc(val) + "</span></td>"
+        : "<td>" + esc(val) + "</td>";
+    }).join("") + "</tr>";
+    rows += '<tr><td>情绪阶段</td>' + emotion.map(x =>
+      "<td>" + cell(x.phase, v => v) + "</td>").join("") + "</tr>";
+    return '<table class="nw-mini-table"><thead><tr><th>指标</th>' +
+      emotion.map(x => '<th>' + esc(x.date.slice(5)) + '</th>').join("") +
+      "</tr></thead><tbody>" + rows + "</tbody></table>" +
+      '<div class="k" style="margin-top:7px">缺失项显示“—”，不补估值；数据交易日 ' +
+      esc(today) + "。</div>";
+  }
+
+  function nodesHtml() {
+    const dtRows = ((DATA.anchor && DATA.anchor.pool) || [])
+      .filter(x => x.group === "大面" && (x.tags || []).indexOf("跌停") >= 0)
+      .map(x => x.name + " " + (x.today_pct == null ? "" : pct(x.today_pct, 1)));
+    const cross = typeof leaderCrossView === "function" ? leaderCrossView() : null;
+    let html = '<div class="nw-kv"><span>破局节点</span><b>' +
+      esc(cross ? (cross.oldName + " " + cross.oldMax + "板 · " + cross.state) :
+        "暂无新的5板以上破局记录") + '</b></div>';
+    html += '<div class="nw-kv"><span>首阴节点</span><b>' +
+      esc(leader ? (leader.name + " " + leader.lb + "板" + (nodeView.breakDate ? " · " + nodeView.breakDate + "断板" : "")) : "暂无") +
+      "</b></div>";
+    html += '<div class="nw-kv"><span>跌停节点</span><b>' +
+      esc(dtRows.length ? dtRows.slice(0, 6).join("、") + (dtRows.length > 6 ? " 等" + dtRows.length + "只" : "") : "今日无跌停") +
+      "</b></div>";
+    html += '<div class="k" style="margin:8px 0 5px"><b>节点批次（按2板节点票追踪）</b></div>';
+    if (!batches.length) {
+      html += '<div class="nw-empty">当前没有可追踪的2板节点批次</div>';
+    } else {
+      html += batches.map(g => {
+        const tags = g.items.map(x => {
+          const tone = x.alive ? "hi" : (x.maxLb >= 3 ? "ok" : "bad");
+          const status = x.alive ? "仍板 " + x.maxLb + "板"
+            : (x.maxLb >= 3 ? "→" + x.maxLb + "板 " + (x.breakDate ? shortCnDate(x.breakDate) + "断" : "")
+              : "2板后断" + (x.breakDate ? " " + shortCnDate(x.breakDate) : ""));
+          return '<span class="tag ' + tone + '">' + esc(x.name + " · " + status) + "</span>";
+        }).join("");
+        return '<div class="nw-batch"><div class="nw-batch-head"><span>' +
+          esc(g.date + " · " + g.cohort) + "</span><span>" + esc(g.label) + " · " + g.items.length +
+          "只</span></div><div class=\"nw-tags\">" + tags + "</div></div>";
+      }).join("");
+    }
+    return html;
+  }
+
+  function themesHtml() {
+    if (!themes.length) return '<div class="nw-empty">今日暂无涨停题材</div>';
+    return themes.slice(0, 10).map(t =>
+      '<div class="nw-theme-row"><div><b>' + esc(t.theme) + "</b><small>" +
+      esc(t.names.slice(0, 6).join("、") + (t.names.length > 6 ? " 等" : "")) +
+      "</small></div><div class=\"nw-theme-count\">" + t.count + "家</div></div>").join("");
+  }
+
+  function firstYinHtml() {
+    if (!nodeView || !leader) return '<div class="nw-empty">当前没有有效的5板以上首阴断板节点</div>';
+    const valid = Number(leader.lb || 0) >= 5;
+    return '<div class="nw-kv"><span>5板及以上高标断板</span><b>' +
+      esc(leader.name) + "</b></div>" +
+      '<div class="nw-kv"><span>断板日期</span><b>' + esc(nodeView.breakDate || "—") + "</b></div>" +
+      '<div class="nw-kv"><span>断板前高度</span><b>' + esc(leader.lb + "板") + "</b></div>" +
+      '<div class="nw-kv"><span>是否有效首阴节点</span><b>' +
+      esc(valid ? "是，5板及以上高标断板" : "否") + "</b></div>" +
+      '<div class="nw-kv"><span>节点是否转移</span><b>' +
+      esc(transfer ? "已转移" : "未转移") + "</b></div>" +
+      '<div class="nw-kv"><span>转移后的新锚定</span><b>' +
+      esc(transfer ? (transfer.name + " " + transfer.final_lb + "板") :
+        (leader.name + " " + leader.lb + "板")) + "</b></div>" +
+      '<div class="k" style="margin-top:8px;line-height:1.65">5板及以上高标断板记为有效首阴节点；只有中位票突破前高才算节点转移，5板以下不算破局。</div>';
+  }
+
+  function midsHtml() {
+    if (!nodeView) return '<div class="nw-empty">暂无有效首阴节点，无法计算中位出清</div>';
+    const hasMids = (nodeView.mids || []).length > 0;
+    const status = !hasMids ? "无中位样本" : (midsAlive ? "中位未出清（仍板 " + midsAlive + "只）" : "中位已出清");
+    const lastBreak = mids.filter(m => !m.leader && m.breakDate)
+      .map(m => m.breakDate).sort().pop() || "";
+    const rows = mids.map(m => {
+      const state = m.alive ? "仍涨停" : (m.breakDate ? shortCnDate(m.breakDate) + "断板" : "已断板");
+      return '<tr><td>' + esc(m.name) + (m.leader ? "（龙头）" : "") + "</td><td>" +
+        esc(m.lb + "板") + '</td><td><span class="tag ' + (m.alive ? "hi" : "bad") + '">' +
+        esc(state) + "</span></td></tr>";
+    }).join("");
+    return '<div class="nw-kv"><span>断板次日是否反包</span><b>' +
+      esc(nodeView.reversal ? "已反包" : "没有反包") + "</b></div>" +
+      '<div class="nw-kv"><span>中位出清状态</span><b>' + esc(status) + "</b></div>" +
+      (lastBreak ? '<div class="nw-kv"><span>最晚断板日</span><b>' + esc(lastBreak) + "</b></div>" : "") +
+      '<div class="nw-kv"><span>中位样本</span><b>' + esc((nodeView.mids || []).length + "只") + "</b></div>" +
+      '<table class="nw-mini-table" style="margin-top:8px"><thead><tr><th>中位票</th><th>高度</th><th>状态</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="3" class="nw-empty">无中位样本</td></tr>') + "</tbody></table>" +
+      '<div class="k" style="margin-top:7px">口径：首阴断板前3板及以上中位票，含龙头，也包括之后晋级到3进4的中位票；3个交易日内全部断板才算中位出清。</div>';
+  }
+
+  function ladderHtml() {
+    if (!ladder.length) return '<div class="nw-empty">当前没有2板以上连板梯队</div>';
+    return ladder.map(g => {
+      const tags = g.rows.slice(0, 12).map(x =>
+        '<span class="tag">' + esc((x.name || x.symbol) + " · " + nwThemeOf(x)) + "</span>").join("");
+      return '<div class="nw-ladder-row"><div class="nw-ladder-lb">' + g.lb +
+        '板</div><div><div class=\"nw-tags\">' + tags +
+        (g.rows.length > 12 ? '<span class="tag">+' + (g.rows.length - 12) + "只</span>" : "") +
+        "</div></div></div>";
+    }).join("");
+  }
+
+  const details = {
+    emotion: ["情绪周期表", "本地日K + 涨停池；成交额来自同花顺", emotionHtml()],
+    nodes: ["节点", "破局 · 首阴 · 跌停 · 节点批次", nodesHtml()],
+    themes: ["最强风口 / 板块", "按当日涨停池题材聚合", themesHtml()],
+    firstyin: ["首阴断板节点", "5板及以上高标断板", firstYinHtml()],
+    mids: ["中位出清", "断板次日反包 + 3日内批量断板", midsHtml()],
+    ladder: ["市场涨停梯队", "2板及以上连板与题材", ladderHtml()]
+  };
+  const detail = details[NW_ACTIVE] || details.emotion;
+  const head = '<div class="nw-head"><div><div class="nw-kicker">LEADER FIRST-YIN WORKBENCH</div>' +
+    '<div class="nw-title">龙头首阴节点工作台</div><div class="nw-sub">情绪 → 节点 → 板块 → 首阴 → 中位出清 → 当前涨停梯队；点击卡片切换下方内容。</div></div>' +
+    '<div class="nw-date">数据交易日 <b>' + esc(today || "—") + '</b><br>' +
+    esc((DATA.meta && DATA.meta.generated) || "本地计算") + '</div></div>';
+  const cardsHtml = '<div class="nw-cards">' + cards.map(c =>
+    '<button type="button" class="nw-card' + (c.id === NW_ACTIVE ? " on" : "") +
+    '" data-nw="' + c.id + '"><div class="nw-card-top"><div><div class="nw-card-no">' +
+    c.no + '</div><div class="nw-card-title">' + esc(c.title) + '</div></div><span class="k">›</span></div>' +
+    '<div class="nw-card-main">' + esc(c.main) + '</div><div class="nw-card-note">' +
+    esc(c.note) + "</div></button>").join("") + "</div>";
+  const detailHtml = '<div class="nw-detail"><div class="nw-detail-head"><b>' +
+    esc(detail[0]) + "</b><span>" + esc(detail[1]) + "</span></div>" +
+    '<div class="nw-detail-body">' + detail[2] + "</div></div>";
+  host.innerHTML = '<section class="node-workbench">' + head + cardsHtml + detailHtml + "</section>";
+  const cached = (() => {
+    try { return JSON.parse(localStorage.getItem(THS_TURNOVER_KEY) || "null"); } catch (e) { return null; }
+  })();
+  if (cached && cached.amount) renderMarketTurnover(cached);
+  if (NW_ACTIVE === "emotion") setTimeout(loadMarketTurnover, 200);
+}
+
+function renderOverview() {
+  renderNodeWorkbench();
   $("#btStats").innerHTML =
     card("模式一 · 连板接力", "胜率 60.2%", "按涨停价买入（要打得进）；次日开盘追只有 36.2%、平均 −0.83% —— 别追板", "up") +
     card("模式二 · 横盘企稳", "胜率 46.6%", "3~4板 n=15566、平均 +0.52%、盈亏比 1.24；横盘 ≥8 日更好：48.6%、1.33") +
     card("竞价打板推荐", "门槛 7 分", "板数位置＋竞价强弱＋题材梯队打分，≥7 分才标橙色（近半年首选 57.3%、+0.60%）");
+  setTimeout(loadMarketTurnover, 1200);
+}
 
-  /* 分类涨停梯队（从竞价页移到总览） */
-  $("#ovLadderNote").innerHTML = "<b>完整</b>＝这个题材里 1板→2板→…→最高板 <b>每一档都有人</b>（至少 3-2-1），说明有资金在做整体梯队，不是单票行为。" +
-    (full.length ? "今天完整梯队 <b>" + full.length + "</b> 个：" + full.map(r => r.bk).join("、") + "。"
-      : "今天就 <b>没有</b>完整梯队的题材，下面列的是最接近的（标注缺哪一档）。");
-  table("ov_ladder", ladders, [
-    { key: "complete", label: "梯队", left: true, render: r =>
-        r.complete ? '<span class="tag ok">完整</span>'
-          : (r.missText ? '<span class="tag bad">缺 ' + esc(r.missText) + "</span>"
-            : '<span class="tag">只有 ' + r.shape.length + " 档</span>") },
-    { key: "tier", label: "题材级别", left: true, render: r =>
-        '<span class="tag ' + (r.tier === "大题材" ? "ok" : r.tier === "孤板" ? "bad" : "") + '">' +
-          esc(r.tier) + "</span>" },
-    { key: "bk", label: "题材", left: true },
-    { key: "max_lb", label: "最高板", num: true, render: r => r.max_lb + " 板" },
-    { key: "shape", label: "梯队构成", left: true, render: r => r.shape.split("").map((c, i) =>
-        '<span class="tag ' + (i === 0 ? "ok" : "") + '">' + c + "板" + r.counts[c] + "只</span>").join("") },
-    { key: "count", label: "涨停家数", num: true },
-    { key: "leader", label: "龙头", left: true, render: r => '<span class="lnk">' + esc(r.leader) + "</span>" },
-    { key: "members", label: "成分", left: true, render: r => (r.members || []).map(m => {
-        const p = ((DATA.anchor && DATA.anchor.pool) || []).find(x => x.symbol === m.symbol);
-        const tag = stockActionTag(p || m);
-        return '<span class="tag">' + esc(m.name) + "(" + m.lbc + "板)" +
-          (tag ? " · " + esc(tag.text) : "") + "</span>";
-      }).join("") },
-  ], { sort: (a, b) => (b.complete ? 1 : 0) - (a.complete ? 1 : 0) ||
-                       b.max_lb - a.max_lb || b.count - a.count });
-
-  // 首板单独一个类别，放在总览最后
+function renderFirstBoardTable() {
   const zt = (DATA.anchor.pool || []).filter(p => p.group === "涨停");
   const first = zt.filter(p => (p.lbc || 1) === 1);
   const firstRows = first.map(r => Object.assign({}, r, firstBoardQuality(r, first)));
@@ -7117,14 +7503,19 @@ function renderReviewDashboard() {
   const weakN = dims.filter(x => x.tone === "弱").length;
   const strongN = dims.filter(x => x.tone === "强").length;
   const confidence = (gate === "red" && weakN >= 3) || (gate === "green" && strongN >= 3) ? "高" : "中";
-  $("#reviewDate").textContent = DATA.meta ? DATA.meta.date + " · " + DATA.meta.generated : "";
+  const reviewDateEl = document.getElementById("reviewDate");
+  if (reviewDateEl) reviewDateEl.textContent = DATA.meta ? DATA.meta.date + " · " + DATA.meta.generated : "";
   const gateText = gate === "red" ? "红灯 · 暂停开仓"
     : gate === "green" ? "绿灯 · 可执行" : "黄灯 · 谨慎执行";
-  $("#reviewPhaseBadge").textContent =
-    (cyc.state || DATA.meta.phase || "混沌") + (cyc.substate ? " · " + cyc.substate : "");
-  $("#reviewPhaseBadge").className = "review-badge " +
-    (/退潮|冰点/.test(cyc.state || "") ? "red" : (/主升/.test(cyc.state || "") ? "green" : ""));
-  $("#reviewDims").innerHTML =
+  const reviewPhaseEl = document.getElementById("reviewPhaseBadge");
+  if (reviewPhaseEl) {
+    reviewPhaseEl.textContent =
+      (cyc.state || DATA.meta.phase || "混沌") + (cyc.substate ? " · " + cyc.substate : "");
+    reviewPhaseEl.className = "review-badge " +
+      (/退潮|冰点/.test(cyc.state || "") ? "red" : (/主升/.test(cyc.state || "") ? "green" : ""));
+  }
+  const reviewDimsEl = document.getElementById("reviewDims");
+  if (reviewDimsEl) reviewDimsEl.innerHTML =
     '<div class="review-diagnosis"><b>自动节点：' + esc(cyc.state || DATA.meta.phase || "混沌") +
       ' · 置信度：' + confidence + ' · 情绪闸门：' + esc(gateText) + '</b>' +
       '<div>触发条件：高标反馈、封板质量与市场广度至少两项转弱；多数个股反馈不足时视为风险节点。</div>' +
@@ -7136,7 +7527,8 @@ function renderReviewDashboard() {
         '<div class="anchor-detail">' + esc(d.detail) + '</div>' +
         (d.extra ? '<div class="anchor-extra">' + esc(d.extra) + '</div>' : '') + '</div>';
     }).join("") + '</div>';
-  $("#reviewCycle").innerHTML =
+  const reviewCycleEl = document.getElementById("reviewCycle");
+  if (reviewCycleEl) reviewCycleEl.innerHTML =
     '<div class="review-kicker dark">CYCLE GATE</div>' +
     '<div class="review-cycle-state">' + esc(cyc.state || DATA.meta.phase || "混沌") +
       (cyc.substate ? '<span class="k" style="font-size:12px;margin-left:6px">' +
@@ -7223,7 +7615,8 @@ function renderReviewDashboard() {
     ["炸板家数", int(m.zb), "炸板率 " + num(m.zb_rate, 1) + "%"],
     ["强题材", String((m.strong_sectors || []).length), (m.strong_sectors || []).slice(0, 2).map(x => x.bk).join("、") || "无"],
   ];
-  $("#reviewMetrics").innerHTML = metrics.map(x =>
+  const reviewMetricsEl = document.getElementById("reviewMetrics");
+  if (reviewMetricsEl) reviewMetricsEl.innerHTML = metrics.map(x =>
     '<div class="review-metric"><div class="m-label">' + esc(x[0]) + '</div>' +
     '<div class="m-value">' + esc(x[1]) + '</div><div class="m-note">' + esc(x[2]) + '</div></div>').join("");
 }
@@ -8140,9 +8533,16 @@ function relayBreakCaseView(view) {
     });
     if (otherMax >= Number(leader[5] || 0)) return false;
     const breakDate = dates[bi];
-    const mids = activeAt(bi, 3)
-      .filter(c => !leaderSyms.has(c.run[0]) && c.lb >= 3 && c.lb <= 4)
-      .map(c => {
+    const midMap = {};
+    [bi - 1, bi].forEach(di => {
+      activeAt(di, 3)
+        .filter(c => !leaderSyms.has(c.run[0]) && c.lb >= 3 && c.lb <= 4)
+        .forEach(c => {
+          const old = midMap[c.run[0]];
+          if (!old || c.lb > old.lb) midMap[c.run[0]] = c;
+        });
+    });
+    const mids = Object.keys(midMap).map(k => midMap[k]).map(c => {
         const br = pos[c.run[4]] + 1;
         return {
           symbol: c.run[0], name: c.run[1], lb: c.lb,
@@ -8152,7 +8552,7 @@ function relayBreakCaseView(view) {
           clear_offset: br < nd ? br - bi : null,
           active: br >= nd
         };
-      });
+      }).sort((a, b) => b.lb - a.lb || String(a.name).localeCompare(String(b.name), "zh"));
     const clearOffsets = mids.map(m => m.clear_offset).filter(x => x !== null);
     const clearOffset = clearOffsets.length ? Math.max(0, ...clearOffsets) : null;
     const reversal = hist.runs.filter(r =>
@@ -8250,6 +8650,97 @@ function relayCaseHtml(c) {
     '</div>';
 }
 
+function poolHistoryBreakCase(poolHist, dates, todayZt, today) {
+  if (!poolHist || !poolHist.rows || !Array.isArray(poolHist.dates) || !poolHist.dates.length) return null;
+  const rowsAt = day => {
+    const raw = poolHist.rows[day] || [];
+    const seen = {}, out = [];
+    raw.forEach(x => {
+      if (!x || !x.symbol || seen[x.symbol]) return;
+      seen[x.symbol] = 1;
+      out.push(Object.assign({}, x, {
+        lb: Number(x.lb || x.lbc || 1),
+        lbc: Number(x.lb || x.lbc || 1)
+      }));
+    });
+    return out.sort((a, b) => b.lb - a.lb ||
+      String(a.name || "").localeCompare(String(b.name || ""), "zh"));
+  };
+  const pos = {};
+  (dates || []).forEach((d, i) => { pos[d] = i; });
+  const todayMap = {};
+  (todayZt || []).forEach(x => { if (x && x.symbol) todayMap[x.symbol] = x; });
+  let latest = null;
+  for (let bi = 1; bi < poolHist.dates.length; bi++) {
+    const prevDay = poolHist.dates[bi - 1];
+    const breakDate = poolHist.dates[bi];
+    if (!breakDate) continue;
+    const prevRows = rowsAt(prevDay);
+    const prevMax = prevRows.length ? prevRows[0].lb : 0;
+    if (prevMax < 5) continue;
+    const leaders = prevRows.filter(x => x.lb === prevMax);
+    const breakRows = rowsAt(breakDate);
+    const breakMap = {};
+    breakRows.forEach(x => { breakMap[x.symbol] = x; });
+    if (!leaders.some(x => !breakMap[x.symbol])) continue;
+    const leader = leaders[0];
+    const leaderSyms = new Set(leaders.map(x => x.symbol));
+    const midSeed = {};
+    prevRows.concat(breakRows).forEach(x => {
+      if (x.lb < 3 || x.lb > 4 || leaderSyms.has(x.symbol)) return;
+      if (!midSeed[x.symbol] || x.lb > midSeed[x.symbol].lb) midSeed[x.symbol] = x;
+    });
+    const mids = Object.keys(midSeed).map(k => midSeed[k])
+      .map(x => {
+        const appears = day => rowsAt(day).some(y => y.symbol === x.symbol);
+        let lastPoolIdx = appears(breakDate) ? bi : Math.max(0, bi - 1);
+        let maxLb = Number(x.lb || 0);
+        for (let j = lastPoolIdx; j < poolHist.dates.length; j++) {
+          if (!appears(poolHist.dates[j])) break;
+          lastPoolIdx = j;
+          const hit = rowsAt(poolHist.dates[j]).find(y => y.symbol === x.symbol);
+          if (hit) maxLb = Math.max(maxLb, Number(hit.lb || 1));
+        }
+        const lastDate = poolHist.dates[lastPoolIdx] || prevDay;
+        const nextDay = poolHist.dates[lastPoolIdx + 1] || "";
+        const alive = lastPoolIdx === poolHist.dates.length - 1 &&
+          lastDate === today && !!todayMap[x.symbol];
+        return {
+          symbol: x.symbol, name: x.name, bk: x.bk || "",
+          lb: x.lb, final_lb: maxLb, last_limit_date: lastDate,
+          break_date: alive ? "" : nextDay,
+          clear_offset: alive ? null : Math.max(0, lastPoolIdx - bi),
+          active: alive
+        };
+      });
+    const clearOffsets = mids.map(x => x.clear_offset).filter(x => x !== null);
+    const reversal = poolHist.dates.slice(bi, bi + 3).find(d =>
+      rowsAt(d).some(x => leaderSyms.has(x.symbol))) || "";
+    const transfer = mids.filter(x => Number(x.final_lb || 0) > Number(leader.lb || 0))
+      .sort((a, b) => Number(b.final_lb || 0) - Number(a.final_lb || 0))[0] || null;
+    const dayMax = breakRows.reduce((n, x) => Math.max(n, Number(x.lb || 1)), 0);
+    const aliveN = mids.filter(x => x.active).length;
+    latest = {
+      leader: {
+        symbol: leader.symbol, name: leader.name, bk: leader.bk || "",
+        lb: Number(leader.lb || 0), date: prevDay
+      },
+      leaders: leaders.map(x => ({
+        symbol: x.symbol, name: x.name, bk: x.bk || "",
+        lb: Number(x.lb || 0), date: prevDay
+      })),
+      leaderEnd: prevDay, breakDate: breakDate, dayMax: dayMax,
+      mids: mids,
+      clearOffset: clearOffsets.length ? Math.max.apply(null, clearOffsets) : null,
+      reversal: reversal, transfer: transfer,
+      badge: aliveN ? "中位未出清 · 仍在分歧" : (transfer ? "节点转移" : "中位快速出清"),
+      tone: aliveN ? "wait" : (transfer ? "wait" : "done"),
+      kind: aliveN ? "中位未出清" : (transfer ? "节点转移" : "中位快速出清")
+    };
+  }
+  return latest;
+}
+
 function currentBreakNodeView(items) {
   const cache = items ? null : currentViewCache();
   if (cache && Object.prototype.hasOwnProperty.call(cache, "currentBreak")) {
@@ -8322,7 +8813,8 @@ function currentBreakNodeView(items) {
       }
     }
   }
-  const c = dailyCase || relayBreakCaseView({});
+  const c = dailyCase || poolHistoryBreakCase(poolHist, dates, zt, today) ||
+    relayBreakCaseView({});
   if (!c) return null;
   const offset = pos[today] !== undefined && pos[c.breakDate] !== undefined
     ? pos[today] - pos[c.breakDate] : 0;
@@ -8334,7 +8826,8 @@ function currentBreakNodeView(items) {
   const nodeTickets = nodeTicketRec.picks;
   const nowBySym = {};
   zt.forEach(x => { nowBySym[x.symbol] = 1; });
-  const midAlive = (c.mids || []).filter(x => nowBySym[x.symbol]);
+  const midAlive = (c.mids || []).filter(x =>
+    x.active !== undefined ? !!x.active : !!nowBySym[x.symbol]);
   const stage = offset <= 0 ? "首阴第1天" : "首阴第" + (offset + 1) + "天";
   const highBlocked = offset <= 2 && midAlive.length > 0;
   const result = Object.assign({}, c, {
@@ -9068,7 +9561,7 @@ function renderM1() {
   $("#m1stats").innerHTML =
     card("连板（≥2板）", String(currentLian.length) + " 只",
       "最高 " + maxLb + " 板") +
-    card("首板", String(first.length) + " 只", "已单独归类到「总览」页底部") +
+    card("首板", String(first.length) + " 只", "已整体放在本页最下方") +
     card("断板", String(duan.length), "次日反包候选") +
     card("大面 / 炸板", String(big.length), "用来判情绪修复与否");
 
@@ -9128,6 +9621,7 @@ function renderM1() {
     { key: "bk", label: "板块 / 题材", left: true, render: sectorCell },
     { key: "tags", label: "标签", left: true, render: r => (r.tags || []).map(t => '<span class="tag">' + esc(t) + "</span>").join("") },
   ], { sort: (a, b) => (a.today_pct || 0) - (b.today_pct || 0) });
+  renderFirstBoardTable();
 }
 
 /* 模式二手动删除（本机保存，点「恢复已删除」清空） */
@@ -10136,8 +10630,6 @@ function markPhone() {
 
 function renderOpTab() {
   renderReviewDashboard();
-  renderLeaderRelay();
-  renderLimitLifecycle();
   annualCycleRender();
   $("#opinion").innerHTML = mdToHtml(DATA.opinion || "");
   sortableMdTables($("#opinion"));
@@ -10160,9 +10652,6 @@ function renderTabContent(tab) {
     } catch (e) { }
   } else if (tab === "watch") {
     renderWatch();
-  } else if (tab === "trade") {
-    try { renderTrade(); } catch (e) { }
-    renderPlanReview().catch(() => { });
   } else if (tab === "op") {
     renderOpTab();
   } else if (tab === "auction") {
@@ -10517,7 +11006,7 @@ $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("button[data-tab]");
   if (!b) return;
   [...$("#tabs").children].forEach(x => x.classList.toggle("on", x === b));
-  ["auction", "overview", "m1", "m2", "monitor", "watch", "trade", "op"].forEach(t => { $("#tab-" + t).hidden = (t !== b.dataset.tab); });
+  ["auction", "overview", "m1", "m2", "monitor", "watch", "op"].forEach(t => { $("#tab-" + t).hidden = (t !== b.dataset.tab); });
   renderTabContent(b.dataset.tab);
   if (b.dataset.tab === "op") requestAnimationFrame(scrollLimitToLatest);
 });
@@ -10536,31 +11025,6 @@ if (document.readyState === "loading") {
 } else {
   openResearchRadarFromHash();
 }
-
-$("#limitMore").addEventListener("click", loadMoreLimitHistory);
-
-$("#limitChart").addEventListener("click", e => {
-  const node = e.target.closest && e.target.closest("[data-symbol]");
-  if (!node) return;
-  const rects = Array.from($("#limitChart").querySelectorAll("rect[data-symbol]"));
-  const names = {}, syms = [];
-  rects.forEach(r => {
-    const sym = r.getAttribute("data-symbol");
-    if (!sym || syms.indexOf(sym) >= 0) return;
-    syms.push(sym);
-    names[sym] = r.getAttribute("data-name") || sym;
-  });
-  const sym = node.getAttribute("data-symbol");
-  NAV = { list: syms, idx: Math.max(0, syms.indexOf(sym)), names: names };
-  openStock(sym, true);
-});
-$("#limitChart").addEventListener("keydown", e => {
-  if (e.key !== "Enter" && e.key !== " ") return;
-  const node = e.target.closest && e.target.closest("[data-symbol]");
-  if (!node) return;
-  e.preventDefault();
-  node.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-});
 
 document.querySelectorAll(".monF").forEach(b => b.addEventListener("click", () => {
   MON_FILTER = b.dataset.mf;
@@ -10996,6 +11460,7 @@ $("#tab-auction").addEventListener("click", async e => {
 });
 
 /* ---------- 交易页交互 ---------- */
+if (document.getElementById("tab-trade")) {
 $("#t_exec").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -11153,6 +11618,7 @@ $("#revDay").addEventListener("change", () => {
     if (info) info.textContent = "回验暂时失败：" + e.message;
   });
 });
+}
 $("#q2").addEventListener("input", renderM2);
 
 /* ---------- 个股弹窗交互 ---------- */
@@ -11215,7 +11681,6 @@ window.addEventListener("resize", () => {
     const compact = window.innerWidth <= 640;
     if (compact !== _lastLimitCompact) {
       _lastLimitCompact = compact;
-      try { renderLimitLifecycle(); } catch (e) { }
     }
   }, 150);
 });
@@ -11233,9 +11698,8 @@ load().then(() => {
     try {
       if (!$("#tab-overview").hidden) renderOverview();
       if (!$("#tab-m1").hidden) renderM1();
-      if (!$("#tab-trade").hidden) renderTrade();
       if (!$("#tab-auction").hidden) safeLoadAuction();
-      if (!$("#tab-op").hidden) renderLeaderRelay();
+      if (!$("#tab-op").hidden) renderOpTab();
     } catch (e) { }
   }).catch(() => { });
   const m = location.hash.match(/^#s=([a-z]{2}\d{6})$/i);
