@@ -143,11 +143,6 @@ tbody tr:hover{background:var(--soft)}
 #limitChart [data-symbol]{cursor:pointer}
 #limitChart [data-symbol]:focus{outline:none}
 #limitChart [data-symbol]:hover{filter:brightness(1.12)}
-#aucCards{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:7px}
-#aucCards .card{height:84px;padding:8px 10px;border-radius:11px}
-#aucCards .v{font-size:17px}
-#aucCards .v.s{font-size:13.5px}
-#aucCards .k{font-size:10.5px;line-height:1.3}
 .auc-final-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:7px 10px;margin-bottom:7px;border:1px solid rgba(224,139,0,.35);border-radius:9px;
   background:rgba(224,139,0,.09);font-size:11.5px}
@@ -838,7 +833,6 @@ window.__ROLLOVER_SCAN__={"generated_at":"2026-12-06T09:56:44","data_date":"2026
   <button type="button" data-tab="op">当日复盘</button>
 </div>
 <section id="tab-auction" hidden>
-  <div class="grid" id="aucCards"></div>
   <div id="relayAuctionHint">
     <div class="relay-auction-card">
       <div class="relay-auction-head"><b>龙头接力 · 计算中</b><span>等待复盘数据</span></div>
@@ -5601,12 +5595,10 @@ function auctionPullbackRows(mode2, quotes) {
 async function loadAuction() {
   if (AUC.busy) return;
   AUC.busy = true;
-  const cardBox = $("#aucCards"), body = $("#aucBody"), meta = $("#aucMeta");
+  const body = $("#aucBody"), meta = $("#aucMeta");
   const pool = aucPool();
   if (!pool) {
-    cardBox.innerHTML = card("竞价锚定池", "还没有数据",
-      "先去「总览」点一次「更新数据」（收盘后跑最准），第二天早上就能用竞价判断");
-    body.innerHTML = "";
+    body.innerHTML = '<div class="k">竞价锚定池还没有数据，请先在「总览」点一次「更新数据」。</div>';
     meta.textContent = aucClockText();
     AUC.busy = false;
     return;
@@ -5616,9 +5608,7 @@ async function loadAuction() {
   if (nodeHint) nodeHint.innerHTML = auctionCurrentNodeHintHtml();
   meta.textContent = "锚定池 " + pool.date + " · " + pool.items.length + " 只 · " + aucClockText();
   if (INLINE) {
-    cardBox.innerHTML = card("静态快照没有实时行情", "无法用于竞价",
-      "请用手机版或本地服务打开，才有实时报价");
-    body.innerHTML = "";
+    body.innerHTML = '<div class="k">静态快照没有实时行情，无法用于竞价；请使用 PWA 或本地服务。</div>';
     AUC.busy = false;
     return;
   }
@@ -5636,7 +5626,7 @@ async function loadAuction() {
       quotes = await r.json();
     }
   } catch (e) {
-    cardBox.innerHTML = card("取实时行情失败", esc(e.message), "检查网络后点「立即刷新」");
+    showWarn("取实时行情失败：" + (e.message || e));
     AUC.busy = false;
     return;
   }
@@ -5710,20 +5700,6 @@ async function loadAuction() {
       (dabankeLayerText(["1进2", "2板以上晋级"])
         ? " · " + dabankeLayerText(["1进2", "2板以上晋级"]) : ""))
     : cycleCardSub(midSummary);
-  cardBox.innerHTML =
-    card("情绪锚定判定", dec.verdict, "锚定池 " + ANC.length + " 只；今日反馈 " + dec.total +
-      " 只：超预期 " + dec.sup + " / 符合 " + dec.ok + " / 不及预期 " + dec.bad +
-      "；加权情绪分 " + (dec.score === null ? "-" : dec.score.toFixed(2)), dec.cls) +
-    card("可操作性", dec.action,
-      dec.locked ? "依据已锁定的9:25竞价反馈" : "尚未锁定9:25，只显示预判，不执行", dec.cls) +
-    '<div class="card" id="aucCycleCard"><div class="k">当前断板节点 / 仓位</div>' +
-      '<div class="v ' + (nodeNow && nodeNow.midAlive.length ? "down" :
-        (cyc.state && /主升/.test(cyc.state) ? "up" : "")) + '">' +
-        esc(nodeMain) + '</div>' +
-      '<div class="k" id="aucCycleSub">' + esc(nodeSub) + '</div></div>' +
-    card("9:24:50 持仓风控", risk.title, risk.text, risk.cls) +
-    card("行情时间", tTxt, clock +
-      (clock === "非交易时段" ? " · 这不是竞价数据，判断仅供参考，请在 9:15–9:25 使用本页" : ""));
   // 下面三张表是全池逐只判定（不是情绪结论），计数单独算
   const rSup = rows.filter(r => r.lv === "超预期").length;
   const rOk = rows.filter(r => r.lv === "符合").length;
