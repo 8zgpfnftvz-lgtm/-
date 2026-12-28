@@ -1,0 +1,41 @@
+name: Update THS auction data
+
+on:
+  schedule:
+    # GitHub Actions uses UTC. 01:28/01:48 = 09:28/09:48 Beijing time.
+    - cron: "28 1 * * 1-5"
+    - cron: "48 1 * * 1-5"
+    # 收盘后再抓一次，确认当日数据完整。
+    - cron: "35 7 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ths-auction-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch latest THS auction
+        env:
+          HITHINK_FINANCE_API_KEY: ${{ secrets.HITHINK_FINANCE_API_KEY }}
+        run: python3 scripts/fetch_ths_auction.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "tiantianban-bot"
+          git config user.email "tiantianban-bot@users.noreply.github.com"
+          git add ths_auction
+          if git diff --cached --quiet; then
+            echo "No auction data changes."
+            exit 0
+          fi
+          git commit -m "chore: update THS auction data"
+          git push
