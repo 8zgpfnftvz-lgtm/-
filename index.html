@@ -851,15 +851,6 @@ tbody tr:hover td .lnk{text-decoration:underline}
   <button type="button" data-tab="op">当日复盘</button>
 </div>
 <section id="tab-auction" hidden>
-  <div class="auction-entrybar">
-    <div>
-      <b>竞价工作区</b>
-      <div class="k">情绪判断、自选股、历史数据与交易执行集中在这里。</div>
-    </div>
-    <button type="button" class="primary auction-trade-open" id="aucTradeOpen">
-      交易模式<span>›</span>
-    </button>
-  </div>
   <div id="relayAuctionHint">
     <div class="relay-auction-card">
       <div class="relay-auction-head"><b>龙头接力 · 计算中</b><span>等待复盘数据</span></div>
@@ -876,7 +867,7 @@ tbody tr:hover td .lnk{text-decoration:underline}
 </section>
 
 <section id="tab-overview">
-  <div class="grid" id="stats"></div>
+  <div id="nodeWorkbench"></div>
 
   <h2>情绪周期（近30个交易日）</h2>
   <div class="legend" id="legend"></div>
@@ -885,12 +876,6 @@ tbody tr:hover td .lnk{text-decoration:underline}
 
   <h2>近 5 年实测（各模式胜率对照，2021-10 ~ 2026-09）</h2>
   <div class="grid" id="btStats"></div>
-
-  <h2>分类涨停梯队（题材整体成梯队）</h2>
-  <div class="panel"><table id="ov_ladder"></table></div>
-  <div class="k" id="ovLadderNote" style="margin:-4px 0 14px"></div>
-
-  <div id="firstBox"></div>
 </section>
 
 <section id="tab-m1" hidden>
@@ -898,6 +883,7 @@ tbody tr:hover td .lnk{text-decoration:underline}
   <div class="k" style="margin:-4px 0 10px">本页使用最近一次完整更新；次日9:25竞价强弱和最终首选请在「竞价」页确认。</div>
   <div class="grid" id="m1stats"></div>
   <div id="m1body"></div>
+  <div id="firstBox"></div>
 </section>
 
 <section id="tab-m2" hidden>
@@ -975,70 +961,6 @@ tbody tr:hover td .lnk{text-decoration:underline}
     <b>只手动加</b>：输入 6 位代码（如 113046 / 600519），回车或点「加入自选」，支持一次粘多个（逗号/空格分隔）。<br>
     <b>跨设备同步</b>：电脑点「导出」→ 复制同步码 → 手机上点「导入」粘贴，名称/来源/理由一起带过去（自选存在各自浏览器里，不会自动同步）。<br>
     「刷新行情」拉现价和涨跌；点任意一行看该股<b>日线图 / 分时图</b>（弹窗里可「上一个 / 下一个」翻，也能用键盘 ← →）。
-  </div>
-</section>
-
-<section id="tab-trade" class="trade-modal" hidden aria-hidden="true">
-  <div class="trade-modal-card" role="dialog" aria-modal="true" aria-labelledby="tradeModalTitle">
-    <div class="trade-modal-head">
-      <div>
-        <h2 id="tradeModalTitle">交易 · 执行与记录</h2>
-        <div class="k">从竞价工作区打开，不占用导航</div>
-      </div>
-      <button type="button" id="tradeModalClose">关闭</button>
-    </div>
-    <div class="trade-modal-body">
-  <div class="grid" id="trCards"></div>
-
-  <h3>① 今日打板执行清单</h3>
-  <div id="execGateHint" class="note" style="margin:0 0 10px">
-    评分第一名只代表候选排序，不等于一定可以买；还要同时满足市场闸门和9:25竞价确认。
-  </div>
-  <div class="bar">
-    <div><div class="k">清单来自竞价推荐，也可以手动加入</div></div>
-    <input type="search" id="exAddInput" placeholder="6位代码，如 600519">
-    <button type="button" id="exAddBtn">加入清单</button>
-    <span class="k" id="execInfo"></span>
-    <button type="button" id="execRefresh">重新取清单</button>
-  </div>
-  <div class="panel"><table id="t_exec"></table></div>
-  <div class="k" style="margin:-4px 0 12px">
-    手动加入的票按「昨收×1.1」自动给出触发价；点「已买入」按触发价记一笔（可改价），点「放弃」只留痕，点「删」从清单移除。清单每天一份。
-  </div>
-
-  <h3>② 交易记录</h3>
-  <div class="bar">
-    <div><div class="k">卖出价填进去就自动算收益</div></div>
-    <button type="button" id="trAdd">手动加一笔</button>
-    <button type="button" id="trExport">导出</button>
-    <button type="button" id="trImport">导入</button>
-    <input type="file" id="trFile" accept="application/json" hidden>
-    <span class="k" id="trInfo"></span>
-  </div>
-  <div class="panel"><table id="t_trades"></table></div>
-
-  <h3>③ 实盘统计</h3>
-  <div class="grid" id="trStats"></div>
-  <div class="panel"><table id="t_stat"></table></div>
-  <div class="k" style="margin:-4px 0 12px">
-    统计口径：只算已填卖出价的交易；胜率=收益&gt;0的笔数/总笔数；盈亏比=平均盈利÷|平均亏损|；
-    期望=平均收益。右上角卡片会同时给出你的实盘数据和回测基线（7分门槛只打首选 57.3%／+0.60%）。
-  </div>
-
-  <h3>④ 历史清单回验</h3>
-  <div class="bar">
-    <div><div class="k">选择历史清单，按下一交易日行情回验</div></div>
-    <select id="revDay" aria-label="选择回验清单日期"></select>
-    <span class="k" id="revInfo"></span>
-    <button type="button" id="revRefresh">重新回验</button>
-  </div>
-  <div class="panel"><table id="t_review"></table></div>
-  <div class="k" style="margin:-4px 0 12px">
-    默认保留最近 <b>20 份</b>执行清单及回验结果，页面可查看最近 <b>10 份</b>。历史清单用对应下一交易日的日K回验并保存在本机；
-    <b>摸板</b>＝验证日最高价达到触发价，<b>收盘收益</b>＝触发价买入并按验证日收盘卖出，
-    <b>最大收益</b>＝按验证日最高价计算。没摸板不算成交。历史日期缺少当日板块池时，不伪造“方向命中”。
-  </div>
-    </div>
   </div>
 </section>
 
@@ -8220,49 +8142,12 @@ function renderNodeWorkbench() {
 }
 
 function renderOverview() {
-  if (!DATA) return;
-  const m = DATA.meta || {}, em = DATA.emotion || [], last = em[em.length - 1] || {};
-  const ladders = sectorLadders((DATA.anchor && DATA.anchor.pool) || []);
-  const full = ladders.filter(r => r.complete);
-  $("#stats").innerHTML =
-    '<div class="card" id="mktTurnCard">' +
-      '<div class="k">大盘成交额</div><div class="v">读取中…</div>' +
-      '<div class="k">同花顺 · 沪深两市合计</div></div>' +
-    card("情绪阶段", esc(m.phase), "基准日 " + esc(m.date)) +
-    card("涨停 / 跌停", int(last.zt) + " <span class='k'>/ " + int(last.dt) + "</span>",
-      "炸板 " + int(last.zb) + " 家 · 炸板率 " + num(last.zb_rate, 1) + "%") +
-    card("最高连板", int(last.max_lb) + " 板", "连板家数 " + int(last.lianban)) +
-    card("昨日涨停今日", pct(last.prev_zt_avg, 2), "晋级率 " + num(last.promote_rate, 1) + "%",
-      cls(last.prev_zt_avg)) +
-    card("完整梯队题材", full.length + " 个",
-      full.length ? full.map(r => r.bk).join("、") : "今天没有完整梯队", full.length ? "up" : "");
-  loadMarketTurnover();
-
+  renderNodeWorkbench();
   $("#btStats").innerHTML =
     card("模式一 · 连板接力", "胜率 60.2%", "按涨停价买入（要打得进）；次日开盘追只有 36.2%、平均 −0.83% —— 别追板", "up") +
     card("模式二 · 横盘企稳", "胜率 46.6%", "3~4板 n=15566、平均 +0.52%、盈亏比 1.24；横盘 ≥8 日更好：48.6%、1.33") +
     card("竞价打板推荐", "门槛 7 分", "板数位置＋竞价强弱＋题材梯队打分，≥7 分才标橙色（近半年首选 57.3%、+0.60%）");
-
-  $("#ovLadderNote").innerHTML = "<b>完整</b>＝这个题材里 1板→2板→…→最高板 <b>每一档都有人</b>（至少 3-2-1），说明有资金在做整体梯队，不是单票行为。" +
-    (full.length ? "今天完整梯队 <b>" + full.length + "</b> 个：" + full.map(r => r.bk).join("、") + "。"
-      : "今天就 <b>没有</b>完整梯队的题材，下面列的是最接近的（标注缺哪一档）。");
-  table("ov_ladder", ladders, [
-    { key: "complete", label: "梯队", left: true, render: r =>
-        r.complete ? '<span class="tag ok">完整</span>'
-          : (r.missText ? '<span class="tag bad">缺 ' + esc(r.missText) + "</span>"
-            : '<span class="tag">只有 ' + r.shape.length + " 档</span>") },
-    { key: "bk", label: "题材", left: true },
-    { key: "max_lb", label: "最高板", num: true, render: r => r.max_lb + " 板" },
-    { key: "shape", label: "梯队构成", left: true, render: r => r.shape.split("").map((c, i) =>
-        '<span class="tag ' + (i === 0 ? "ok" : "") + '">' + c + "板" + r.counts[c] + "只</span>").join("") },
-    { key: "count", label: "涨停家数", num: true },
-    { key: "leader", label: "龙头", left: true, render: r => '<span class="lnk">' + esc(r.leader) + "</span>" },
-    { key: "members", label: "成分", left: true, render: r => (r.members || []).map(m =>
-        '<span class="tag">' + esc(m.name) + "(" + m.lbc + "板)</span>").join("") },
-  ], { sort: (a, b) => (b.complete ? 1 : 0) - (a.complete ? 1 : 0) ||
-                       b.max_lb - a.max_lb || b.count - a.count });
-
-  renderFirstBoardTable();
+  setTimeout(loadMarketTurnover, 1200);
 }
 
 function renderFirstBoardTable() {
