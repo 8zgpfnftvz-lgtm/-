@@ -11613,6 +11613,29 @@ function renderTabContent(tab) {
   try { applyFold(); } catch (e) { }
 }
 
+function runWhenIdle(fn, timeout) {
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(fn, { timeout: timeout || 900 });
+  } else {
+    setTimeout(fn, 0);
+  }
+}
+
+function persistLastData(cacheRecord) {
+  const fallback = () => {
+    try { localStorage.setItem("lastData", JSON.stringify(cacheRecord)); } catch (e) { }
+  };
+  try {
+    if (window.__PHONE_ENGINE__ && typeof window.__PHONE_ENGINE__.cachePutMany === "function") {
+      window.__PHONE_ENGINE__.cachePutMany([cacheRecord]).then(ok => {
+        if (!ok) fallback();
+      }).catch(fallback);
+      return;
+    }
+  } catch (e) { }
+  fallback();
+}
+
 function applyData(payload) {
   DATA = payload;
   window.__TIANTIAN_DATA__ = payload;
@@ -11620,10 +11643,8 @@ function applyData(payload) {
   const m = DATA.meta;
   // 存一份到本机，断网时也能打开看上次的数据
   const cacheRecord = { key: "lastData", t: Date.now(), version: DATA_CACHE_VERSION, d: payload };
-  try { window.__PHONE_ENGINE__.cachePutMany([cacheRecord]).catch(() => {}); } catch (e) { }
-  try {
-    localStorage.setItem("lastData", JSON.stringify(cacheRecord));
-  } catch (e) { /* 数据太大或本地存储不可用时忽略 */ }
+  // 先把首屏交给浏览器绘制，再异步落盘，避免大块 JSON 同步阻塞启动。
+  runWhenIdle(() => persistLastData(cacheRecord), 900);
   $("#meta").innerHTML = "基准日 <b>" + esc(m.date) + "</b> · 情绪阶段 <b>" + esc(m.phase) +
     "</b> · " + m.kline + " 只个股 · " + m.days + " 个交易日数据 · 生成于 " + esc(m.generated);
   $("#foot").textContent = "天天板 · 数据：腾讯日K / 东方财富涨停池 · 仅供复盘，不构成投资建议" +
@@ -12662,7 +12683,7 @@ document.addEventListener("click", e => {
 });
 
 $("#btnHelp").addEventListener("click", () => { $("#help").hidden = false; });
-setTimeout(renderEmbeddedStrategyTables, 0);
+if (!$("#tab-monitor").hidden) setTimeout(renderEmbeddedStrategyTables, 0);
 setTimeout(renderBootstrapNodeCard, 0);
 
 $("#btnExport").addEventListener("click", () => {
@@ -12720,14 +12741,20 @@ if (/^https?:/.test(location.protocol) && "serviceWorker" in navigator) {
 
 load().then(() => {
   aucAutoTick();
-  loadDabankeData().then(() => {
-    try {
-      if (!$("#tab-overview").hidden) renderOverview();
-      if (!$("#tab-m1").hidden) renderM1();
-      if (!$("#tab-auction").hidden) safeLoadAuction();
-      if (!$("#tab-op").hidden) renderOpTab();
-    } catch (e) { }
-  }).catch(() => { });
+  runWhenIdle(() => {
+    loadDabankeData().then(() => {
+      try {
+        // 总览工作台不依赖打板客数据，缓存命中后不再重复重绘首屏。
+        if (!$("#tab-m1").hidden) renderM1();
+        if (!$("#tab-auction").hidden) safeLoadAuction();
+        if (!$("#tab-monitor").hidden) {
+          renderMonitor();
+          renderEmbeddedStrategyTables();
+        }
+        if (!$("#tab-op").hidden) renderOpTab();
+      } catch (e) { }
+    }).catch(() => { });
+  }, 650);
   const m = location.hash.match(/^#s=([a-z]{2}\d{6})$/i);
   if (m) openStock(m[1].toLowerCase(), false);
   if (/^#auc$/.test(location.hash)) {
